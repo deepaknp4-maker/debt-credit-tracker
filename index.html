@@ -328,6 +328,47 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrfWBZrCIU9ggPUtuXYssS0mmMug2PhnAkbs-YT9Z_uiYmjCHmYGlVPRSD3ujyamNl/exec";
 
+    (function setupPngAppIcon() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 512, 512);
+      grad.addColorStop(0, "#10b981");
+      grad.addColorStop(1, "#064e3b");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, 512, 512, 112);
+      ctx.fill();
+
+      ctx.fillStyle = "#fbbf24";
+      ctx.beginPath();
+      ctx.arc(412, 102, 40, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#064e3b";
+      ctx.font = "bold 44px Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("₹", 412, 104);
+
+      ctx.fillStyle = "#fef3c7";
+      ctx.font = "bold 142px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("NPD", 256, 272);
+
+      const pngUrl = canvas.toDataURL("image/png");
+      let appleIcon = document.querySelector("link[rel='apple-touch-icon']");
+      if (!appleIcon) {
+        appleIcon = document.createElement("link");
+        appleIcon.rel = "apple-touch-icon";
+        document.head.appendChild(appleIcon);
+      }
+      appleIcon.href = pngUrl;
+    })();
+
     let appState = null;
     let currentFilter = 'ALL';
     let deferredPrompt = null;
