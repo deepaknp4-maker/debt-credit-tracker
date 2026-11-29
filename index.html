@@ -3,12 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Money Tracker</title>
+  <meta name="theme-color" content="#047857">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="NPD Mony Tracket">
+  <title>NPD Mony Tracket</title>
+  <link rel="manifest" href="./manifest.json">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-light: #ccfbf1;
+      --primary: #047857;
+      --primary-dark: #064e3b;
+      --primary-light: #d1fae5;
+      --gold: #fbbf24;
       --danger: #e11d48;
       --danger-light: #ffe4e6;
       --success: #16a34a;
@@ -21,19 +27,90 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
     body { background-color: var(--bg); color: var(--text); max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; padding-bottom: 80px; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
 
+    /* NPD Money Logo */
+    .npd-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: linear-gradient(135deg, #10b981 0%, #064e3b 100%);
+      border: 2px solid rgba(251, 191, 36, 0.75);
+      color: #fef3c7;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      box-shadow: 0 6px 16px rgba(6, 78, 59, 0.28);
+      user-select: none;
+    }
+    .npd-logo-lg {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      font-size: 24px;
+      margin: 0 auto 14px;
+    }
+    .npd-logo-sm {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .coin-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #064e3b;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .npd-logo-sm .coin-badge {
+      width: 16px;
+      height: 16px;
+      font-size: 10px;
+      top: -4px;
+      right: -4px;
+    }
+
     /* Login Screen */
-    #login-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; padding: 20px; background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: white; }
+    #login-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; background: linear-gradient(135deg, #047857 0%, #064e3b 100%); color: white; }
     .login-box { background: rgba(255,255,255,0.12); backdrop-filter: blur(10px); padding: 30px 25px; border-radius: 20px; width: 100%; max-width: 340px; text-align: center; }
-    .login-box h2 { margin-bottom: 8px; font-weight: 600; }
-    .login-box p { font-size: 13px; opacity: 0.85; margin-bottom: 20px; }
-    #pin-input { width: 100%; padding: 15px; font-size: 28px; text-align: center; letter-spacing: 12px; border: none; border-radius: 12px; outline: none; font-weight: 700; color: var(--primary); margin-bottom: 15px; }
-    .btn-login { width: 100%; padding: 14px; background: #fbbf24; color: #1e293b; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; }
+    .brand-title { font-size: 18px; font-weight: 700; color: #fef3c7; margin-bottom: 4px; }
+    .login-box h2 { margin-bottom: 6px; font-weight: 600; font-size: 20px; }
+    .login-box p { font-size: 13px; opacity: 0.85; margin-bottom: 18px; }
+    #pin-input { width: 100%; padding: 15px; font-size: 28px; text-align: center; letter-spacing: 12px; border: none; border-radius: 12px; outline: none; font-weight: 700; color: var(--primary-dark); margin-bottom: 15px; }
+    .btn-login { width: 100%; padding: 14px; background: var(--gold); color: #1e293b; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; }
     #login-error { color: #fecdd3; font-size: 13px; margin-top: 10px; display: none; }
 
+    .install-banner {
+      margin-top: 14px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+
     /* App Header */
-    .header { background: var(--primary); color: white; padding: 24px 20px 30px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
-    .header-top { display: flex; justify-content: space-between; align-items: center; }
-    .header h1 { font-size: 22px; font-weight: 600; }
+    .header { background: linear-gradient(135deg, #047857 0%, #064e3b 100%); color: white; padding: 20px 20px 28px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .header-brand { display: flex; align-items: center; gap: 12px; }
+    .app-sub-brand { font-size: 11px; color: #fde68a; font-weight: 600; letter-spacing: 0.4px; }
+    .header h1 { font-size: 20px; font-weight: 600; }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .install-btn-sm { background: var(--gold); border: none; color: #064e3b; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; display: none; }
     .logout-btn { background: rgba(255,255,255,0.2); border: none; color: white; padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; }
 
     /* Sections */
@@ -112,11 +189,17 @@
   <!-- LOGIN SCREEN -->
   <div id="login-screen">
     <div class="login-box">
+      <div class="npd-logo npd-logo-lg">
+        <span>NPD</span>
+        <span class="coin-badge">₹</span>
+      </div>
+      <div class="brand-title">NPD Mony Tracket</div>
       <h2>Welcome Back</h2>
       <p>Enter your 3-digit PIN to continue</p>
       <input type="number" id="pin-input" inputmode="numeric" pattern="[0-9]*" placeholder="•••" oninput="if(this.value.length > 3) this.value = this.value.slice(0,3);">
       <button class="btn-login" onclick="login()">Unlock</button>
       <div id="login-error">Incorrect PIN. Try again!</div>
+      <button id="install-banner-btn" class="install-banner" onclick="installPwaApp()">📲 Install NPD Mony Tracket App</button>
     </div>
   </div>
 
@@ -124,11 +207,20 @@
   <div id="app-container" style="display: none;">
     <div class="header">
       <div class="header-top">
-        <div>
-          <p style="font-size: 12px; opacity: 0.8;">Logged in as</p>
-          <h1 id="user-greeting">Hello!</h1>
+        <div class="header-brand">
+          <div class="npd-logo npd-logo-sm">
+            <span>NPD</span>
+            <span class="coin-badge">₹</span>
+          </div>
+          <div>
+            <div class="app-sub-brand">NPD Mony Tracket</div>
+            <h1 id="user-greeting">Hello!</h1>
+          </div>
         </div>
-        <button class="logout-btn" onclick="logout()">Lock</button>
+        <div class="header-actions">
+          <button id="install-header-btn" class="install-btn-sm" onclick="installPwaApp()">Install</button>
+          <button class="logout-btn" onclick="logout()">Lock</button>
+        </div>
       </div>
     </div>
 
@@ -238,6 +330,37 @@
 
     let appState = null;
     let currentFilter = 'ALL';
+    let deferredPrompt = null;
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(err => console.log("SW error:", err));
+      });
+    }
+
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById("install-banner-btn").style.display = "block";
+      document.getElementById("install-header-btn").style.display = "inline-block";
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      document.getElementById("install-banner-btn").style.display = "none";
+      document.getElementById("install-header-btn").style.display = "none";
+    });
+
+    function installPwaApp() {
+      if (!deferredPrompt) {
+        alert("Android Chrome-ൽ മുകളിലെ ⋮ (Three Dots) മെനുവിൽ 'Install app' അല്ലെങ്കിൽ 'Add to Home screen' ക്ലിക്ക് ചെയ്യുക.");
+        return;
+      }
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(() => {
+        deferredPrompt = null;
+      });
+    }
 
     function showLoader(show) {
       document.getElementById('loader').style.display = show ? 'flex' : 'none';
