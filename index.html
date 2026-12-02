@@ -157,6 +157,9 @@
     .action-btns { display: flex; gap: 4px; justify-content: flex-end; margin-top: 4px; flex-wrap: wrap; }
     .partial-btn { background: #fef3c7; color: #b45309; border: none; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
     .done-btn { background: var(--primary-light); color: var(--primary); border: none; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .modal-action-btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .modal-action-btns .partial-btn,
+    .modal-action-btns .done-btn { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
 
     /* Popup Modal */
     #detail-modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; justify-content: center; align-items: center; padding: 20px; z-index: 500; }
@@ -172,6 +175,17 @@
     .entry-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #f8fafc; }
     .entry-card:last-child { margin-bottom: 0; }
     .entry-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 600; font-size: 14px; }
+
+    /* Congratulation & Dream Motivation Modal */
+    #celebration-modal { position: fixed; inset: 0; background: rgba(6, 78, 59, 0.72); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; padding: 20px; z-index: 700; }
+    .celeb-card { background: linear-gradient(160deg, #ffffff 0%, #ecfdf5 100%); border: 2px solid var(--gold); border-radius: 24px; width: 100%; max-width: 370px; padding: 26px 22px; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,0.28); animation: popIn 0.25s ease-out; }
+    .celeb-badge { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #064e3b; font-size: 32px; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; box-shadow: 0 8px 18px rgba(245, 158, 11, 0.35); }
+    .celeb-title { font-size: 20px; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; }
+    .celeb-sub { font-size: 13px; color: var(--text); margin-bottom: 14px; line-height: 1.5; }
+    .dream-quote-box { background: #ffffff; border-left: 4px solid var(--primary); border-radius: 12px; padding: 14px; text-align: left; margin-bottom: 18px; box-shadow: 0 3px 10px rgba(15, 118, 110, 0.08); }
+    .dream-quote-label { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
+    .dream-quote-text { font-size: 13px; line-height: 1.6; color: #1e293b; font-weight: 500; }
+    .btn-celeb { width: 100%; padding: 12px; border: none; border-radius: 12px; background: var(--primary); color: #ffffff; font-size: 15px; font-weight: 600; cursor: pointer; }
 
     /* Bottom Navigation */
     .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 480px; background: white; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid #e2e8f0; z-index: 100; }
@@ -310,6 +324,20 @@
       </div>
     </div>
 
+    <!-- CONGRATULATION & DREAM MOTIVATION POPUP -->
+    <div id="celebration-modal" onclick="closeCelebrationModal(event)">
+      <div class="celeb-card" onclick="event.stopPropagation()">
+        <div class="celeb-badge">🎉</div>
+        <div class="celeb-title" id="celeb-heading">അഭിനന്ദനങ്ങൾ!</div>
+        <div class="celeb-sub" id="celeb-message">കൊടുക്കാനുള്ള തുക പൂർണ്ണമായി ക്ലിയർ ചെയ്തു!</div>
+        <div class="dream-quote-box">
+          <div class="dream-quote-label">✨ Dream Motivation</div>
+          <div class="dream-quote-text" id="celeb-motivation"></div>
+        </div>
+        <button class="btn-celeb" onclick="closeCelebrationModal()">മുന്നോട്ട്! 🚀</button>
+      </div>
+    </div>
+
     <!-- BOTTOM NAVIGATION -->
     <div class="bottom-nav">
       <button class="nav-item active" onclick="switchTab('home', this)">
@@ -330,9 +358,17 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrfWBZrCIU9ggPUtuXYssS0mmMug2PhnAkbs-YT9Z_uiYmjCHmYGlVPRSD3ujyamNl/exec";
 
+    const DREAM_QUOTES = [
+      "ഓരോ ബാധ്യതയും തീർക്കുമ്പോൾ നിങ്ങളുടെ സ്വപ്നങ്ങളിലേക്കുള്ള വഴി കൂടുതൽ തെളിയുകയാണ്. ക്ഷമയും സ്ഥിരതയും കൈവിടാതെ മുന്നേറുക — വലിയ ലക്ഷ്യങ്ങൾ നിങ്ങളെ കാത്തിരിപ്പുണ്ട്!",
+      "ചെറിയ ചുവടുകളിലൂടെയാണ് വലിയ സ്വപ്നങ്ങൾ യാഥാർത്ഥ്യമാകുന്നത്. ഇന്ന് ഒരു കടമ്പ കൂടി കടന്നു; നാളെ നിങ്ങളുടെ സ്വപ്നജീവിതം നിങ്ങളുടെ കൈപ്പിടിയിലുണ്ടാകും!",
+      "ഭാരങ്ങൾ കുറയുമ്പോൾ മനസ്സിന് കരുത്ത് കൂടും. നിങ്ങളുടെ കഠിനാധ്വാനവും വിശ്വാസവും ഒരിക്കലും വെറുതെയാകില്ല — സ്വപ്നങ്ങളിലേക്ക് ധൈര്യത്തോടെ നടക്കുക!",
+      "ഇന്ന് തീർത്ത ഓരോ തുകയും നാളത്തെ വലിയ നേട്ടങ്ങൾക്കുള്ള അടിത്തറയാണ്. നിങ്ങളുടെ സ്വപ്നങ്ങൾ ഓരോന്നായി പൂവണിയുന്ന കാലം വിദൂരമല്ല!"
+    ];
+
     let appState = null;
     let currentFilter = 'ALL';
     let deferredPrompt = null;
+    let activeModalContext = null;
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
@@ -387,6 +423,23 @@
       });
     }
 
+    function showToPayClearedCelebration(personName) {
+      const quote = DREAM_QUOTES[Math.floor(Math.random() * DREAM_QUOTES.length)];
+      const cleanName = personName ? escapeHtml(personName) : "";
+      document.getElementById('celeb-heading').innerText = "🎉 അഭിനന്ദനങ്ങൾ!";
+      document.getElementById('celeb-message').innerHTML = cleanName
+        ? `<strong>${cleanName}</strong>-ന് കൊടുക്കാനുള്ള തുക പൂർണ്ണമായി ക്ലിയർ ചെയ്തു!`
+        : "കൊടുക്കാനുള്ള തുക പൂർണ്ണമായി ക്ലിയർ ചെയ്തു!";
+      document.getElementById('celeb-motivation').innerText = quote;
+      document.getElementById('celebration-modal').style.display = 'flex';
+    }
+
+    function closeCelebrationModal(event) {
+      if (!event || event.target.id === 'celebration-modal' || event.target.classList.contains('btn-celeb')) {
+        document.getElementById('celebration-modal').style.display = 'none';
+      }
+    }
+
     function login() {
       const pin = document.getElementById('pin-input').value;
       if (!pin) return;
@@ -407,6 +460,7 @@
 
     function logout() {
       appState = null;
+      activeModalContext = null;
       document.getElementById('pin-input').value = '';
       document.getElementById('app-container').style.display = 'none';
       document.getElementById('login-screen').style.display = 'flex';
@@ -424,6 +478,33 @@
       renderHomeLists();
       renderGraphs();
       renderHistory();
+      refreshActiveModalIfOpen();
+    }
+
+    function refreshActiveModalIfOpen() {
+      const modal = document.getElementById('detail-modal');
+      if (!modal || modal.style.display !== 'flex' || !activeModalContext) return;
+
+      if (activeModalContext.mode === 'grouped') {
+        const targetName = activeModalContext.name.trim().toLowerCase();
+        const stillExists = appState.records.some(
+          r => String(r.name || "").trim().toLowerCase() === targetName && r.type === activeModalContext.type
+        );
+        if (stillExists) {
+          openPersonAllEntriesModal(encodeURIComponent(activeModalContext.name), activeModalContext.type);
+        } else {
+          modal.style.display = 'none';
+          activeModalContext = null;
+        }
+      } else if (activeModalContext.mode === 'single') {
+        const exists = appState.records.some(item => String(item.id) === String(activeModalContext.id));
+        if (exists) {
+          openSingleRecordModal(activeModalContext.id);
+        } else {
+          modal.style.display = 'none';
+          activeModalContext = null;
+        }
+      }
     }
 
     function populateNameSuggestions() {
@@ -512,11 +593,14 @@
     }
 
     function openPersonAllEntriesModal(encodedName, type) {
-      const targetName = decodeURIComponent(encodedName).trim().toLowerCase();
+      const decodedName = decodeURIComponent(encodedName).trim();
+      const targetName = decodedName.toLowerCase();
       const matching = appState.records.filter(
         r => String(r.name || "").trim().toLowerCase() === targetName && r.type === type
       );
       if (!matching.length) return;
+
+      activeModalContext = { mode: 'grouped', name: decodedName, type: type };
 
       const isPay = type === 'ToPay';
       const totalPending = matching
@@ -525,28 +609,37 @@
 
       document.getElementById('modal-person-name').innerText = matching[0].name;
 
-      const entriesHtml = matching.map((r, idx) => `
-        <div class="entry-card">
-          <div class="entry-top">
-            <span>Entry #${idx + 1} • ₹${Number(r.amount).toLocaleString()}</span>
-            <span class="badge ${r.status === 'Pending' ? 'pending' : 'completed'}">${r.status}</span>
-          </div>
-          <div class="detail-row">
-            <div class="detail-label">തീയതി (Due Date)</div>
-            <div class="detail-value">${r.dueDate || '-'}</div>
-          </div>
-          <div class="detail-row">
-            <div class="detail-label">കാരണം / റിമാർക്സ് (Remarks)</div>
-            <div class="remarks-box">${r.remarks ? escapeHtml(r.remarks) : 'റിമാർക്സ് ഒന്നും ചേർത്തിട്ടില്ല.'}</div>
-          </div>
-          ${r.partialLog ? `
-            <div class="detail-row" style="margin-bottom:0;">
-              <div class="detail-label">പാർഷ്യൽ പേയ്‌മെന്റ് വിവരങ്ങൾ</div>
-              <div class="remarks-box">${escapeHtml(r.partialLog)}</div>
+      const entriesHtml = matching.map((r, idx) => {
+        const isPending = r.status === 'Pending';
+        return `
+          <div class="entry-card">
+            <div class="entry-top">
+              <span>Entry #${idx + 1} • ₹${Number(r.amount).toLocaleString()}</span>
+              <span class="badge ${isPending ? 'pending' : 'completed'}">${r.status}</span>
             </div>
-          ` : ''}
-        </div>
-      `).join('');
+            <div class="detail-row">
+              <div class="detail-label">തീയതി (Due Date)</div>
+              <div class="detail-value">${r.dueDate || '-'}</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">കാരണം / റിമാർക്സ് (Remarks)</div>
+              <div class="remarks-box">${r.remarks ? escapeHtml(r.remarks) : 'റിമാർക്സ് ഒന്നും ചേർത്തിട്ടില്ല.'}</div>
+            </div>
+            ${r.partialLog ? `
+              <div class="detail-row" style="margin-bottom:0;">
+                <div class="detail-label">പാർഷ്യൽ പേയ്‌മെന്റ് വിവരങ്ങൾ</div>
+                <div class="remarks-box">${escapeHtml(r.partialLog)}</div>
+              </div>
+            ` : ''}
+            ${isPending ? `
+              <div class="modal-action-btns">
+                <button class="partial-btn" onclick="partialRecord('${r.id}', ${r.amount})">Partial</button>
+                <button class="done-btn" onclick="completeRecord('${r.id}')">Mark Paid</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
 
       document.getElementById('modal-body-content').innerHTML = `
         <div class="detail-row">
@@ -572,7 +665,10 @@
       const r = appState.records.find(item => String(item.id) === String(id));
       if (!r) return;
 
+      activeModalContext = { mode: 'single', id: r.id };
+
       const isPay = r.type === 'ToPay';
+      const isPending = r.status === 'Pending';
       document.getElementById('modal-person-name').innerText = r.name;
 
       document.getElementById('modal-body-content').innerHTML = `
@@ -584,7 +680,7 @@
         </div>
         <div class="detail-row">
           <div class="detail-label">തുക (Remaining / Amount)</div>
-          <div class="detail-value">₹${Number(r.amount).toLocaleString()} <span class="badge ${r.status === 'Pending' ? 'pending' : 'completed'}">${r.status}</span></div>
+          <div class="detail-value">₹${Number(r.amount).toLocaleString()} <span class="badge ${isPending ? 'pending' : 'completed'}">${r.status}</span></div>
         </div>
         <div class="detail-row">
           <div class="detail-label">തീയതി (Due Date)</div>
@@ -600,6 +696,12 @@
             <div class="remarks-box">${escapeHtml(r.partialLog)}</div>
           </div>
         ` : ''}
+        ${isPending ? `
+          <div class="modal-action-btns">
+            <button class="partial-btn" onclick="partialRecord('${r.id}', ${r.amount})">Partial</button>
+            <button class="done-btn" onclick="completeRecord('${r.id}')">Mark Paid</button>
+          </div>
+        ` : ''}
       `;
 
       document.getElementById('detail-modal').style.display = 'flex';
@@ -608,6 +710,7 @@
     function closeDetailModal(event) {
       if (!event || event.target.id === 'detail-modal') {
         document.getElementById('detail-modal').style.display = 'none';
+        activeModalContext = null;
       }
     }
 
@@ -739,6 +842,7 @@
     }
 
     function partialRecord(id, currentRemaining) {
+      const targetRec = appState.records.find(item => String(item.id) === String(id));
       const input = prompt(`ബാക്കി തുക ₹${Number(currentRemaining).toLocaleString()} ആണ്. ഇപ്പോൾ കൊടുത്ത/കിട്ടിയ തുക എത്രയാണ്?`);
       if (input === null) return;
       const paidAmount = Number(input);
@@ -751,6 +855,8 @@
         return;
       }
 
+      const willCompleteToPay = targetRec && targetRec.type === 'ToPay' && paidAmount === Number(currentRemaining);
+
       callApi({
         action: "partial",
         user: appState.currentUser,
@@ -759,10 +865,16 @@
       }, function(res) {
         appState = res;
         renderApp();
+        if (willCompleteToPay) {
+          showToPayClearedCelebration(targetRec.name);
+        }
       });
     }
 
     function completeRecord(id) {
+      const targetRec = appState.records.find(item => String(item.id) === String(id));
+      const isToPay = targetRec && targetRec.type === 'ToPay';
+
       callApi({
         action: "complete",
         user: appState.currentUser,
@@ -770,6 +882,9 @@
       }, function(res) {
         appState = res;
         renderApp();
+        if (isToPay) {
+          showToPayClearedCelebration(targetRec.name);
+        }
       });
     }
   </script>
