@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0d9488">
+  <meta name="theme-color" content="#064e3b">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,7 +18,10 @@
       --primary: #0f766e;
       --primary-dark: #115e59;
       --primary-light: #ccfbf1;
+      --emerald-deep: #022c22;
+      --emerald-mid: #064e3b;
       --gold: #fbbf24;
+      --gold-soft: #fde68a;
       --danger: #e11d48;
       --danger-light: #ffe4e6;
       --success: #16a34a;
@@ -39,15 +42,15 @@
       justify-content: center;
       overflow: hidden;
       background: #ffffff;
-      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
+      box-shadow: 0 6px 16px rgba(2, 44, 34, 0.35);
       user-select: none;
     }
     .brand-logo-lg {
-      width: 84px;
-      height: 84px;
-      border-radius: 22px;
-      margin: 0 auto 12px;
-      border: 2px solid rgba(251, 191, 36, 0.85);
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      margin: 0 auto 10px;
+      border: 2px solid var(--gold);
     }
     .brand-logo-sm {
       width: 42px;
@@ -68,32 +71,120 @@
       height: 100%;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
-      color: #fef3c7;
+      background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+      color: var(--gold-soft);
       font-weight: 700;
       letter-spacing: 1px;
     }
-    .brand-logo-lg .logo-fallback { font-size: 22px; }
+    .brand-logo-lg .logo-fallback { font-size: 20px; }
     .brand-logo-sm .logo-fallback { font-size: 12px; }
 
-    /* Login Screen */
-    #login-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: white; }
-    .login-box { background: rgba(255,255,255,0.12); backdrop-filter: blur(10px); padding: 30px 25px; border-radius: 20px; width: 100%; max-width: 340px; text-align: center; }
-    .brand-title { font-size: 18px; font-weight: 700; color: #fef3c7; margin-bottom: 4px; }
-    .login-box h2 { margin-bottom: 6px; font-weight: 600; font-size: 20px; }
-    .login-box p { font-size: 13px; opacity: 0.85; margin-bottom: 18px; }
-    #pin-input { width: 100%; padding: 15px; font-size: 28px; text-align: center; letter-spacing: 12px; border: none; border-radius: 12px; outline: none; font-weight: 700; color: var(--primary); margin-bottom: 15px; }
-    .btn-login { width: 100%; padding: 14px; background: var(--gold); color: #1e293b; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; }
-    #login-error { color: #fecdd3; font-size: 13px; margin-top: 10px; display: none; }
+    /* Option 3: Dark Emerald & Gold Login Screen */
+    #login-screen {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 18px 20px;
+      background: radial-gradient(circle at top, #065f46 0%, #064e3b 48%, #022c22 100%);
+      color: #f8fafc;
+    }
+    .login-box {
+      background: rgba(2, 44, 34, 0.65);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      backdrop-filter: blur(12px);
+      padding: 22px 20px;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 350px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    }
+    .brand-title { font-size: 16px; font-weight: 700; color: var(--gold); margin-bottom: 2px; letter-spacing: 0.4px; }
+    .login-box h2 { margin-bottom: 2px; font-weight: 600; font-size: 18px; color: #ffffff; }
+    .login-box p { font-size: 12px; color: var(--gold-soft); opacity: 0.9; margin-bottom: 14px; }
+
+    /* PIN Dots */
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: transparent;
+      transition: all 0.18s ease;
+    }
+    .pin-dot.filled {
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.75);
+      transform: scale(1.12);
+    }
+
+    /* Emerald & Gold Keypad */
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      max-width: 264px;
+      margin: 0 auto 14px;
+    }
+    .key-btn {
+      height: 54px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      background: rgba(6, 78, 59, 0.55);
+      color: #fef3c7;
+      font-size: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .key-btn:active {
+      transform: scale(0.93);
+      background: rgba(251, 191, 36, 0.25);
+      border-color: var(--gold);
+    }
+    .key-btn.fn-key {
+      font-size: 15px;
+      color: var(--gold);
+      background: rgba(2, 44, 34, 0.75);
+      border-color: rgba(251, 191, 36, 0.28);
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #022c22;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.3);
+    }
+    .btn-login:active { transform: scale(0.98); }
+    #login-error { color: #fda4af; font-size: 12px; font-weight: 500; margin-top: 10px; display: none; }
 
     .install-banner {
-      margin-top: 14px;
+      margin-top: 12px;
       width: 100%;
       padding: 10px 12px;
       border-radius: 12px;
-      background: rgba(251, 191, 36, 0.2);
+      background: rgba(251, 191, 36, 0.16);
       border: 1px solid rgba(251, 191, 36, 0.65);
-      color: #fef3c7;
+      color: var(--gold-soft);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -114,16 +205,86 @@
     .section { padding: 16px; display: none; }
     .section.active { display: block; }
 
-    /* Cards & Graphs */
+    /* Cards & Clinical Boxy Graphs (Style 4: Border-Highlight Prism) */
     .card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
     .section-title { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
 
-    .graph-box { margin-bottom: 14px; }
-    .graph-header { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-    .bar-bg { width: 100%; height: 14px; background: #e2e8f0; border-radius: 10px; overflow: hidden; display: flex; }
-    .bar-receive { background: var(--success); height: 100%; transition: width 0.5s; }
-    .bar-pay { background: var(--danger); height: 100%; transition: width 0.5s; }
-    .graph-legend { display: flex; justify-content: space-between; font-size: 12px; margin-top: 4px; }
+    .graph-box {
+      margin-bottom: 14px;
+      padding: 12px;
+      border-radius: 4px;
+      background: rgba(248, 250, 252, 0.72);
+      border: 1px solid #cbd5e1;
+      backdrop-filter: blur(6px);
+    }
+    .graph-box:last-child { margin-bottom: 0; }
+    .graph-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+    .graph-ratio-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #cbd5e1;
+      border-radius: 2px;
+      padding: 2px 6px;
+    }
+    .prism-frame {
+      position: relative;
+      width: 100%;
+      height: 24px;
+      padding: 2px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid #94a3b8;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 0 2px rgba(15, 118, 110, 0.08);
+      display: flex;
+      overflow: hidden;
+    }
+    .prism-frame::before,
+    .prism-frame::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      width: 1px;
+      background: #64748b;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .prism-frame::before { left: 4px; }
+    .prism-frame::after { right: 4px; }
+    .bar-receive {
+      background: rgba(22, 163, 74, 0.82);
+      border: 1px solid #15803d;
+      height: 100%;
+      transition: width 0.45s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .bar-pay {
+      background: rgba(225, 29, 72, 0.82);
+      border: 1px solid #be123c;
+      height: 100%;
+      transition: width 0.45s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .graph-legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed #cbd5e1;
+    }
     .text-green { color: var(--success); font-weight: 600; }
     .text-red { color: var(--danger); font-weight: 600; }
 
@@ -201,7 +362,7 @@
 
   <div id="loader">Loading...</div>
 
-  <!-- LOGIN SCREEN -->
+  <!-- LOGIN SCREEN (OPTION 3: DARK EMERALD & GOLD KEYPAD) -->
   <div id="login-screen">
     <div class="login-box">
       <div class="brand-logo-wrap brand-logo-lg">
@@ -210,11 +371,32 @@
       </div>
       <div class="brand-title">NPD Mony Tracket</div>
       <h2>Welcome Back</h2>
-      <p>Enter your 3-digit PIN to continue</p>
-      <input type="number" id="pin-input" inputmode="numeric" pattern="[0-9]*" placeholder="•••" oninput="if(this.value.length > 3) this.value = this.value.slice(0,3);">
-      <button class="btn-login" onclick="login()">Unlock</button>
+      <p>Tap your 3-digit PIN to unlock</p>
+
+      <div class="pin-dots" id="pin-dots">
+        <span class="pin-dot" id="dot-0"></span>
+        <span class="pin-dot" id="dot-1"></span>
+        <span class="pin-dot" id="dot-2"></span>
+      </div>
+
+      <div class="keypad-grid">
+        <button type="button" class="key-btn" onclick="pressDigit('1')">1</button>
+        <button type="button" class="key-btn" onclick="pressDigit('2')">2</button>
+        <button type="button" class="key-btn" onclick="pressDigit('3')">3</button>
+        <button type="button" class="key-btn" onclick="pressDigit('4')">4</button>
+        <button type="button" class="key-btn" onclick="pressDigit('5')">5</button>
+        <button type="button" class="key-btn" onclick="pressDigit('6')">6</button>
+        <button type="button" class="key-btn" onclick="pressDigit('7')">7</button>
+        <button type="button" class="key-btn" onclick="pressDigit('8')">8</button>
+        <button type="button" class="key-btn" onclick="pressDigit('9')">9</button>
+        <button type="button" class="key-btn fn-key" onclick="clearPin()" aria-label="Clear PIN">✕</button>
+        <button type="button" class="key-btn" onclick="pressDigit('0')">0</button>
+        <button type="button" class="key-btn fn-key" onclick="backspacePin()" aria-label="Backspace">⌫</button>
+      </div>
+
+      <button type="button" class="btn-login" onclick="login()">Unlock</button>
       <div id="login-error">Incorrect PIN. Try again!</div>
-      <button id="install-banner-btn" class="install-banner" onclick="installPwaApp()">📲 Install NPD Mony Tracket App</button>
+      <button type="button" id="install-banner-btn" class="install-banner" onclick="installPwaApp()">📲 Install NPD Mony Tracket App</button>
     </div>
   </div>
 
@@ -369,6 +551,37 @@
     let currentFilter = 'ALL';
     let deferredPrompt = null;
     let activeModalContext = null;
+    let enteredPin = "";
+
+    function updatePinDots() {
+      for (let i = 0; i < 3; i++) {
+        const dot = document.getElementById("dot-" + i);
+        if (dot) {
+          if (i < enteredPin.length) dot.classList.add("filled");
+          else dot.classList.remove("filled");
+        }
+      }
+    }
+
+    function pressDigit(digit) {
+      if (enteredPin.length >= 3) return;
+      enteredPin += digit;
+      document.getElementById("login-error").style.display = "none";
+      updatePinDots();
+    }
+
+    function backspacePin() {
+      if (!enteredPin.length) return;
+      enteredPin = enteredPin.slice(0, -1);
+      document.getElementById("login-error").style.display = "none";
+      updatePinDots();
+    }
+
+    function clearPin() {
+      enteredPin = "";
+      document.getElementById("login-error").style.display = "none";
+      updatePinDots();
+    }
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
@@ -441,18 +654,22 @@
     }
 
     function login() {
-      const pin = document.getElementById('pin-input').value;
+      const pin = enteredPin;
       if (!pin) return;
       document.getElementById('login-error').style.display = 'none';
 
       callApi({ action: "login", pin: pin }, function(res) {
         if (res.success) {
           appState = res;
+          enteredPin = "";
+          updatePinDots();
           document.getElementById('login-screen').style.display = 'none';
           document.getElementById('app-container').style.display = 'block';
           document.getElementById('user-greeting').innerText = "Hello, " + res.currentUser + "!";
           renderApp();
         } else {
+          enteredPin = "";
+          updatePinDots();
           document.getElementById('login-error').style.display = 'block';
         }
       });
@@ -461,7 +678,9 @@
     function logout() {
       appState = null;
       activeModalContext = null;
-      document.getElementById('pin-input').value = '';
+      enteredPin = "";
+      updatePinDots();
+      document.getElementById('login-error').style.display = 'none';
       document.getElementById('app-container').style.display = 'none';
       document.getElementById('login-screen').style.display = 'flex';
     }
@@ -737,20 +956,25 @@
     }
 
     function createGraphHTML(title, totals) {
-      const total = totals.toReceive + totals.toPay;
-      const recPct = total === 0 ? 50 : Math.round((totals.toReceive / total) * 100);
+      const recVal = Number(totals.toReceive) || 0;
+      const payVal = Number(totals.toPay) || 0;
+      const total = recVal + payVal;
+      const recPct = total === 0 ? 50 : Math.round((recVal / total) * 100);
       const payPct = total === 0 ? 50 : 100 - recPct;
 
       return `
         <div class="graph-box">
-          <div class="graph-header"><span>${title}</span></div>
-          <div class="bar-bg">
+          <div class="graph-header">
+            <span>${title}</span>
+            <span class="graph-ratio-tag">${recPct}% : ${payPct}%</span>
+          </div>
+          <div class="prism-frame">
             <div class="bar-receive" style="width: ${recPct}%"></div>
             <div class="bar-pay" style="width: ${payPct}%"></div>
           </div>
           <div class="graph-legend">
-            <span class="text-green">കിട്ടാനുള്ളത്: ₹${totals.toReceive.toLocaleString()}</span>
-            <span class="text-red">കൊടുക്കാനുള്ളത്: ₹${totals.toPay.toLocaleString()}</span>
+            <span class="text-green">കിട്ടാനുള്ളത് (${recPct}%): ₹${recVal.toLocaleString()}</span>
+            <span class="text-red">കൊടുക്കാനുള്ളത് (${payPct}%): ₹${payVal.toLocaleString()}</span>
           </div>
         </div>
       `;
