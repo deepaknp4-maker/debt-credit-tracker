@@ -3,1112 +3,473 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#064e3b">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="NPD Mony Tracket">
+  <meta name="theme-color" content="#0d9488">
   <title>NPD Mony Tracket</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./LOGO.png">
-  <link rel="apple-touch-icon" href="./LOGO.png">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-light: #ccfbf1;
-      --emerald-deep: #022c22;
-      --emerald-mid: #064e3b;
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
       --gold: #fbbf24;
-      --gold-soft: #fde68a;
       --danger: #e11d48;
-      --danger-light: #ffe4e6;
+      --danger-soft: #fecdd3;
       --success: #16a34a;
-      --success-light: #dcfce7;
+      --success-soft: #dcfce7;
       --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1e293b;
+      --text: #0f172a;
       --muted: #64748b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
-    body { background-color: var(--bg); color: var(--text); max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; padding-bottom: 80px; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
+    body { background: var(--bg); color: var(--text); max-width: 480px; margin: 0 auto; min-height: 100vh; padding-bottom: 78px; }
 
-    /* Brand Logo Image */
-    .brand-logo-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: #ffffff;
-      box-shadow: 0 6px 16px rgba(2, 44, 34, 0.35);
-      user-select: none;
-    }
-    .brand-logo-lg {
-      width: 76px;
-      height: 76px;
-      border-radius: 20px;
-      margin: 0 auto 10px;
-      border: 2px solid var(--gold);
-    }
-    .brand-logo-sm {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      flex-shrink: 0;
-      border: 1.5px solid rgba(251, 191, 36, 0.85);
-    }
-    .brand-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .logo-fallback {
-      display: none;
-      width: 100%;
-      height: 100%;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
-      color: var(--gold-soft);
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-    .brand-logo-lg .logo-fallback { font-size: 20px; }
-    .brand-logo-sm .logo-fallback { font-size: 12px; }
-
-    /* Option 3: Dark Emerald & Gold Login Screen */
+    /* Login UI (image_93a0a0.png style) */
     #login-screen {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 18px 20px;
-      background: radial-gradient(circle at top, #065f46 0%, #064e3b 48%, #022c22 100%);
-      color: #f8fafc;
+      min-height: 100vh; padding: 18px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #10b981 0%, #0d9488 55%, #0f766e 100%);
     }
-    .login-box {
-      background: rgba(2, 44, 34, 0.65);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      backdrop-filter: blur(12px);
-      padding: 22px 20px;
-      border-radius: 24px;
-      width: 100%;
-      max-width: 350px;
-      text-align: center;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
-    }
-    .brand-title { font-size: 16px; font-weight: 700; color: var(--gold); margin-bottom: 2px; letter-spacing: 0.4px; }
-    .login-box h2 { margin-bottom: 2px; font-weight: 600; font-size: 18px; color: #ffffff; }
-    .login-box p { font-size: 12px; color: var(--gold-soft); opacity: 0.9; margin-bottom: 14px; }
+    .pin-card { width: 100%; max-width: 390px; background: #fff; border-radius: 28px; padding: 24px 20px; box-shadow: 0 20px 45px rgba(15,23,42,0.22); }
+    .pill-badge { display: inline-block; background: #10b981; color: #fff; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; }
+    .pin-title { font-size: 24px; font-weight: 700; }
+    .pin-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+    .userid-mini { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 13px; margin-bottom: 12px; outline: none; }
+    .pin-display-box { height: 66px; border: 2px solid #0d9488; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 16px; background: #f8fafc; }
+    .pin-dot { width: 14px; height: 14px; border-radius: 50%; background: #cbd5e1; transition: 0.15s; }
+    .pin-dot.filled { background: #0f766e; transform: scale(1.15); }
+    .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .key-btn { height: 56px; border-radius: 16px; border: 1.5px solid #99f6e4; background: #ecfdf5; color: #0f172a; font-size: 22px; font-weight: 600; cursor: pointer; }
+    .key-clr { background: #ffe4e6; border-color: #fda4af; color: #be123c; font-size: 14px; font-weight: 700; }
+    .key-del { background: #fef3c7; border-color: #fcd34d; color: #92400e; font-size: 18px; font-weight: 700; }
+    .btn-unlock { width: 100%; padding: 14px; border: none; border-radius: 14px; background: #10b981; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+    .btn-secondary-outline { width: 100%; padding: 12px; border: 1.5px solid #99f6e4; border-radius: 14px; background: #fff; color: #0f766e; font-size: 14px; font-weight: 600; cursor: pointer; }
+    #login-error { color: #e11d48; font-size: 12.5px; text-align: center; margin-top: 8px; display: none; }
 
-    /* PIN Dots */
-    .pin-dots {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-    .pin-dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
-      background: transparent;
-      transition: all 0.18s ease;
-    }
-    .pin-dot.filled {
-      background: var(--gold);
-      box-shadow: 0 0 12px rgba(251, 191, 36, 0.75);
-      transform: scale(1.12);
-    }
-
-    /* Emerald & Gold Keypad */
-    .keypad-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 11px;
-      max-width: 264px;
-      margin: 0 auto 14px;
-    }
-    .key-btn {
-      height: 54px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(251, 191, 36, 0.45);
-      background: rgba(6, 78, 59, 0.55);
-      color: #fef3c7;
-      font-size: 20px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-    .key-btn:active {
-      transform: scale(0.93);
-      background: rgba(251, 191, 36, 0.25);
-      border-color: var(--gold);
-    }
-    .key-btn.fn-key {
-      font-size: 15px;
-      color: var(--gold);
-      background: rgba(2, 44, 34, 0.75);
-      border-color: rgba(251, 191, 36, 0.28);
-    }
-
-    .btn-login {
-      width: 100%;
-      padding: 13px;
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-      color: #022c22;
-      border: none;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.3);
-    }
-    .btn-login:active { transform: scale(0.98); }
-    #login-error { color: #fda4af; font-size: 12px; font-weight: 500; margin-top: 10px; display: none; }
-
-    .install-banner {
-      margin-top: 12px;
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(251, 191, 36, 0.16);
-      border: 1px solid rgba(251, 191, 36, 0.65);
-      color: var(--gold-soft);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: none;
-    }
-
-    /* App Header */
-    .header { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: white; padding: 20px 20px 28px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
-    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .header-brand { display: flex; align-items: center; gap: 12px; }
-    .app-sub-brand { font-size: 11px; color: #fde68a; font-weight: 600; letter-spacing: 0.4px; }
-    .header h1 { font-size: 20px; font-weight: 600; }
-    .header-actions { display: flex; align-items: center; gap: 6px; }
-    .install-btn-sm { background: var(--gold); border: none; color: #1e293b; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; display: none; }
-    .logout-btn { background: rgba(255,255,255,0.2); border: none; color: white; padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; }
-
-    /* Sections */
-    .section { padding: 16px; display: none; }
+    /* App Header & Cards */
+    .header { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: #fff; padding: 18px; border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .header-brand { display: flex; align-items: center; gap: 10px; }
+    .header-brand img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; border: 1.5px solid var(--gold); }
+    .userid-pill { display: inline-block; margin-top: 3px; font-size: 11px; background: rgba(251,191,36,0.2); color: #fde68a; border: 1px solid rgba(251,191,36,0.5); padding: 2px 8px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+    .logout-btn { background: rgba(255,255,255,0.2); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; }
+    .section { display: none; padding: 14px; }
     .section.active { display: block; }
+    .card { background: var(--card); border-radius: 16px; padding: 15px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .section-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
 
-    /* Cards & Clinical Boxy Graphs (Style 4: Border-Highlight Prism) */
-    .card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    .section-title { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
-
-    .graph-box {
-      margin-bottom: 14px;
-      padding: 12px;
-      border-radius: 4px;
-      background: rgba(248, 250, 252, 0.72);
-      border: 1px solid #cbd5e1;
-      backdrop-filter: blur(6px);
-    }
+    /* Style 4 Boxy Clinical Graph + Animated Credit Emoji */
+    .graph-box { position: relative; padding: 12px; border-radius: 4px; border: 1px solid #cbd5e1; background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(241,245,249,0.75) 100%); margin-bottom: 12px; }
     .graph-box:last-child { margin-bottom: 0; }
-    .graph-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: #0f172a;
+    .graph-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+    .emoji-badge {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 17px; padding: 2px 8px;
+      border-radius: 999px; background: #ffffff; border: 1px solid #cbd5e1;
+      animation: emojiFloat 1.8s ease-in-out infinite;
     }
-    .graph-ratio-tag {
-      font-size: 11px;
-      font-weight: 600;
-      color: #475569;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid #cbd5e1;
-      border-radius: 2px;
-      padding: 2px 6px;
+    .emoji-mood-text { font-size: 10.5px; font-weight: 700; color: #0f766e; }
+    @keyframes emojiFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.08); }
     }
-    .prism-frame {
-      position: relative;
-      width: 100%;
-      height: 24px;
-      padding: 2px;
-      border-radius: 2px;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid #94a3b8;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 0 2px rgba(15, 118, 110, 0.08);
-      display: flex;
-      overflow: hidden;
-    }
-    .prism-frame::before,
-    .prism-frame::after {
-      content: "";
-      position: absolute;
-      top: -4px;
-      bottom: -4px;
-      width: 1px;
-      background: #64748b;
-      z-index: 2;
-      pointer-events: none;
-    }
-    .prism-frame::before { left: 4px; }
-    .prism-frame::after { right: 4px; }
-    .bar-receive {
-      background: rgba(22, 163, 74, 0.82);
-      border: 1px solid #15803d;
-      height: 100%;
-      transition: width 0.45s ease;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    }
-    .bar-pay {
-      background: rgba(225, 29, 72, 0.82);
-      border: 1px solid #be123c;
-      height: 100%;
-      transition: width 0.45s ease;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    }
-    .graph-legend {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 11.5px;
-      margin-top: 8px;
-      padding-top: 6px;
-      border-top: 1px dashed #cbd5e1;
-    }
+    .prism-frame { position: relative; height: 24px; padding: 2px; border: 1px solid #94a3b8; border-radius: 2px; background: rgba(255,255,255,0.65); display: flex; overflow: hidden; box-shadow: 0 0 0 2px rgba(13,148,136,0.08); }
+    .bar-rec { background: rgba(22,163,74,0.84); border: 1px solid #15803d; height: 100%; transition: width 0.4s ease; }
+    .bar-pay { background: rgba(225,29,72,0.84); border: 1px solid #be123c; height: 100%; transition: width 0.4s ease; }
+    .graph-legend { display: flex; justify-content: space-between; font-size: 11.5px; margin-top: 8px; }
     .text-green { color: var(--success); font-weight: 600; }
     .text-red { color: var(--danger); font-weight: 600; }
 
-    /* List Items */
-    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f1f5f9; gap: 8px; }
+    /* Lists & Forms */
+    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; gap: 8px; }
     .list-item:last-child { border-bottom: none; }
-    .item-left { display: flex; align-items: center; gap: 10px; flex: 1; cursor: pointer; }
-    .avatar { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; flex-shrink: 0; }
-    .avatar.pay { background: var(--danger-light); color: var(--danger); }
-    .avatar.receive { background: var(--success-light); color: var(--success); }
-    .item-name { font-weight: 600; font-size: 14px; }
-    .item-date { font-size: 11px; color: var(--muted); }
-    .count-pill { font-size: 10px; background: #e2e8f0; color: #334155; padding: 1px 7px; border-radius: 10px; font-weight: 600; margin-left: 5px; }
-    .item-amount { font-weight: 700; font-size: 14px; text-align: right; }
+    .form-control { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; margin-bottom: 10px; }
+    .btn-primary { width: 100%; padding: 12px; border: none; border-radius: 12px; background: var(--primary); color: #fff; font-weight: 600; cursor: pointer; }
+    .btn-sm { padding: 5px 10px; border: none; border-radius: 8px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .btn-accept { background: var(--success-soft); color: var(--success); }
+    .btn-reject { background: var(--danger-soft); color: var(--danger); }
+    .btn-close-item { background: #e2e8f0; color: #0f172a; }
+    .toast { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 10px; font-size: 12px; display: none; z-index: 900; }
 
-    /* Forms */
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
-    .form-control { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; outline: none; background: #fff; }
-    .btn-submit { width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; }
+    /* Signup Modal */
+    #signup-modal { position: fixed; inset: 0; background: rgba(15,23,42,0.6); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 600; }
+    .modal-box { width: 100%; max-width: 370px; background: #fff; border-radius: 22px; padding: 20px; }
 
-    /* History Filters */
-    .filter-bar { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; }
-    .filter-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid #cbd5e1; background: white; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; }
-    .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
-    .sort-bar { display: flex; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
-    .sort-select { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 12px; background: white; }
-    .badge { font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
-    .badge.pending { background: #fef3c7; color: #d97706; }
-    .badge.completed { background: #e2e8f0; color: #475569; }
-    .action-btns { display: flex; gap: 4px; justify-content: flex-end; margin-top: 4px; flex-wrap: wrap; }
-    .partial-btn { background: #fef3c7; color: #b45309; border: none; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
-    .done-btn { background: var(--primary-light); color: var(--primary); border: none; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
-    .modal-action-btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-    .modal-action-btns .partial-btn,
-    .modal-action-btns .done-btn { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
-
-    /* Popup Modal */
-    #detail-modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; justify-content: center; align-items: center; padding: 20px; z-index: 500; }
-    .modal-card { background: var(--card); border-radius: 20px; width: 100%; max-width: 390px; max-height: 85vh; overflow-y: auto; padding: 22px; box-shadow: 0 12px 30px rgba(0,0,0,0.2); animation: popIn 0.2s ease-out; }
-    @keyframes popIn { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; }
-    .modal-title { font-size: 18px; font-weight: 700; }
-    .modal-close { background: #f1f5f9; border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 16px; cursor: pointer; color: var(--text); }
-    .detail-row { margin-bottom: 10px; font-size: 13px; }
-    .detail-label { color: var(--muted); font-size: 11px; text-transform: uppercase; font-weight: 600; margin-bottom: 2px; }
-    .detail-value { font-size: 14px; font-weight: 500; color: var(--text); word-break: break-word; }
-    .remarks-box { background: #f8fafc; border-left: 3px solid var(--primary); padding: 10px 12px; border-radius: 8px; margin-top: 4px; font-size: 13px; color: var(--text); }
-    .entry-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #f8fafc; }
-    .entry-card:last-child { margin-bottom: 0; }
-    .entry-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 600; font-size: 14px; }
-
-    /* Congratulation & Dream Motivation Modal */
-    #celebration-modal { position: fixed; inset: 0; background: rgba(6, 78, 59, 0.72); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; padding: 20px; z-index: 700; }
-    .celeb-card { background: linear-gradient(160deg, #ffffff 0%, #ecfdf5 100%); border: 2px solid var(--gold); border-radius: 24px; width: 100%; max-width: 370px; padding: 26px 22px; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,0.28); animation: popIn 0.25s ease-out; }
-    .celeb-badge { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #064e3b; font-size: 32px; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; box-shadow: 0 8px 18px rgba(245, 158, 11, 0.35); }
-    .celeb-title { font-size: 20px; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; }
-    .celeb-sub { font-size: 13px; color: var(--text); margin-bottom: 14px; line-height: 1.5; }
-    .dream-quote-box { background: #ffffff; border-left: 4px solid var(--primary); border-radius: 12px; padding: 14px; text-align: left; margin-bottom: 18px; box-shadow: 0 3px 10px rgba(15, 118, 110, 0.08); }
-    .dream-quote-label { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
-    .dream-quote-text { font-size: 13px; line-height: 1.6; color: #1e293b; font-weight: 500; }
-    .btn-celeb { width: 100%; padding: 12px; border: none; border-radius: 12px; background: var(--primary); color: #ffffff; font-size: 15px; font-weight: 600; cursor: pointer; }
-
-    /* Bottom Navigation */
-    .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 480px; background: white; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid #e2e8f0; z-index: 100; }
-    .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 11px; color: var(--muted); cursor: pointer; border: none; background: none; font-weight: 500; }
-    .nav-item.active { color: var(--primary); font-weight: 600; }
-    .nav-icon { font-size: 20px; margin-bottom: 2px; }
-
-    /* Loader */
-    #loader { position: fixed; inset: 0; background: rgba(255,255,255,0.8); display: none; justify-content: center; align-items: center; z-index: 999; font-weight: 600; color: var(--primary); }
+    .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 480px; background: #fff; display: flex; justify-content: space-around; padding: 8px 0; border-top: 1px solid #e2e8f0; z-index: 100; }
+    .nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; font-size: 10.5px; color: var(--muted); cursor: pointer; }
+    .nav-item.active { color: var(--primary); font-weight: 700; }
+    #loader { position: fixed; inset: 0; background: rgba(255,255,255,0.75); display: none; align-items: center; justify-content: center; font-weight: 600; color: var(--primary); z-index: 999; }
   </style>
 </head>
 <body>
-
   <div id="loader">Loading...</div>
+  <div id="toast" class="toast"></div>
 
-  <!-- LOGIN SCREEN (OPTION 3: DARK EMERALD & GOLD KEYPAD) -->
+  <!-- LOGIN -->
   <div id="login-screen">
-    <div class="login-box">
-      <div class="brand-logo-wrap brand-logo-lg">
-        <img src="./LOGO.png" alt="NPD Mony Tracket Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <span class="logo-fallback">NPD</span>
+    <div class="pin-card">
+      <div class="pill-badge">NPD MONY TRACKET</div>
+      <div class="pin-title">Enter PIN</div>
+      <div class="pin-sub">Tap your 3-digit PIN to unlock.</div>
+      <input type="text" id="login-userid" class="userid-mini" placeholder="User ID (e.g. deepak_84)">
+      <div class="pin-display-box">
+        <span class="pin-dot" id="d0"></span>
+        <span class="pin-dot" id="d1"></span>
+        <span class="pin-dot" id="d2"></span>
       </div>
-      <div class="brand-title">NPD Mony Tracket</div>
-      <h2>Welcome Back</h2>
-      <p>Tap your 3-digit PIN to unlock</p>
-
-      <div class="pin-dots" id="pin-dots">
-        <span class="pin-dot" id="dot-0"></span>
-        <span class="pin-dot" id="dot-1"></span>
-        <span class="pin-dot" id="dot-2"></span>
-      </div>
-
       <div class="keypad-grid">
-        <button type="button" class="key-btn" onclick="pressDigit('1')">1</button>
-        <button type="button" class="key-btn" onclick="pressDigit('2')">2</button>
-        <button type="button" class="key-btn" onclick="pressDigit('3')">3</button>
-        <button type="button" class="key-btn" onclick="pressDigit('4')">4</button>
-        <button type="button" class="key-btn" onclick="pressDigit('5')">5</button>
-        <button type="button" class="key-btn" onclick="pressDigit('6')">6</button>
-        <button type="button" class="key-btn" onclick="pressDigit('7')">7</button>
-        <button type="button" class="key-btn" onclick="pressDigit('8')">8</button>
-        <button type="button" class="key-btn" onclick="pressDigit('9')">9</button>
-        <button type="button" class="key-btn fn-key" onclick="clearPin()" aria-label="Clear PIN">✕</button>
-        <button type="button" class="key-btn" onclick="pressDigit('0')">0</button>
-        <button type="button" class="key-btn fn-key" onclick="backspacePin()" aria-label="Backspace">⌫</button>
+        <button class="key-btn" onclick="pressKey('1')">1</button>
+        <button class="key-btn" onclick="pressKey('2')">2</button>
+        <button class="key-btn" onclick="pressKey('3')">3</button>
+        <button class="key-btn" onclick="pressKey('4')">4</button>
+        <button class="key-btn" onclick="pressKey('5')">5</button>
+        <button class="key-btn" onclick="pressKey('6')">6</button>
+        <button class="key-btn" onclick="pressKey('7')">7</button>
+        <button class="key-btn" onclick="pressKey('8')">8</button>
+        <button class="key-btn" onclick="pressKey('9')">9</button>
+        <button class="key-btn key-clr" onclick="clearPin()">CLR</button>
+        <button class="key-btn" onclick="pressKey('0')">0</button>
+        <button class="key-btn key-del" onclick="delPin()">⌫</button>
       </div>
+      <button class="btn-unlock" onclick="login()">Unlock</button>
+      <button class="btn-secondary-outline" onclick="openSignup()">+ Create New Account</button>
+      <div id="login-error"></div>
+    </div>
+  </div>
 
-      <button type="button" class="btn-login" onclick="login()">Unlock</button>
-      <div id="login-error">Incorrect PIN. Try again!</div>
-      <button type="button" id="install-banner-btn" class="install-banner" onclick="installPwaApp()">📲 Install NPD Mony Tracket App</button>
+  <!-- SIGNUP MODAL -->
+  <div id="signup-modal" onclick="if(event.target.id==='signup-modal') closeSignup()">
+    <div class="modal-box">
+      <h3 style="margin-bottom:10px;">Create Account</h3>
+      <input type="text" id="reg-name" class="form-control" placeholder="Your Name (e.g. Deepak)">
+      <input type="text" id="reg-id" class="form-control" placeholder="Custom User ID (optional, auto if blank)">
+      <input type="password" id="reg-pin" maxlength="3" inputmode="numeric" class="form-control" placeholder="3-digit PIN (e.g. 123)">
+      <button class="btn-primary" onclick="submitRegister()">Create & Unlock</button>
+      <button class="btn-secondary-outline" style="margin-top:8px;" onclick="closeSignup()">Cancel</button>
     </div>
   </div>
 
   <!-- MAIN APP -->
-  <div id="app-container" style="display: none;">
+  <div id="app" style="display:none;">
     <div class="header">
       <div class="header-top">
         <div class="header-brand">
-          <div class="brand-logo-wrap brand-logo-sm">
-            <img src="./LOGO.png" alt="NPD Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <span class="logo-fallback">NPD</span>
-          </div>
+          <img src="./LOGO.png" alt="Logo" onerror="this.style.display='none'">
           <div>
-            <div class="app-sub-brand">NPD Mony Tracket</div>
-            <h1 id="user-greeting">Hello!</h1>
+            <h3 id="user-name-label">Hello!</h3>
+            <span class="userid-pill" id="user-id-pill" onclick="copyUserId()" title="Tap to copy">ID: -</span>
           </div>
         </div>
-        <div class="header-actions">
-          <button id="install-header-btn" class="install-btn-sm" onclick="installPwaApp()">Install</button>
-          <button class="logout-btn" onclick="logout()">Lock</button>
-        </div>
+        <button class="logout-btn" onclick="logout()">Lock</button>
       </div>
     </div>
 
-    <!-- 1. HOME SECTION -->
-    <div id="home-section" class="section active">
+    <div id="tab-home" class="section active">
       <div class="card">
-        <div class="section-title">കൊടുക്കാനുള്ളവ (To Pay)</div>
-        <div id="home-topay-list"></div>
+        <div class="section-title">Overall Summary (Accepted Graphs Only)</div>
+        <div id="graphs-box"></div>
       </div>
-
       <div class="card">
-        <div class="section-title">കിട്ടാനുള്ളവ (To Receive)</div>
-        <div id="home-toreceive-list"></div>
+        <div class="section-title">My Pending Records</div>
+        <div id="records-box"></div>
       </div>
+    </div>
 
+    <div id="tab-add" class="section">
       <div class="card">
-        <div class="section-title">Overall Summary</div>
-        <div id="graphs-container"></div>
+        <div class="section-title">Add Record</div>
+        <select id="rec-type" class="form-control">
+          <option value="ToPay">കൊടുക്കാനുള്ളത് (To Pay)</option>
+          <option value="ToReceive">കിട്ടാനുള്ളത് (To Receive)</option>
+        </select>
+        <input type="text" id="rec-name" class="form-control" placeholder="Person Name">
+        <input type="number" id="rec-amount" class="form-control" placeholder="Amount">
+        <input type="date" id="rec-date" class="form-control">
+        <input type="text" id="rec-remarks" class="form-control" placeholder="Remarks">
+        <button class="btn-primary" onclick="submitRecord()">Save Record</button>
       </div>
     </div>
 
-    <!-- 2. ADD NEW SECTION -->
-    <div id="add-section" class="section">
+    <div id="tab-purchase" class="section">
       <div class="card">
-        <div class="section-title">പുതിയ ഇടപാട് ചേർക്കുക</div>
-        <div class="form-group">
-          <label>തരം (Type)</label>
-          <select id="add-type" class="form-control">
-            <option value="ToPay">കൊടുക്കാനുള്ളത് (I Borrowed / To Pay)</option>
-            <option value="ToReceive">കിട്ടാനുള്ളത് (I Lent / To Receive)</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>വ്യക്തിയുടെ പേര് (Person Name)</label>
-          <input type="text" id="add-name" class="form-control" list="saved-names-list" autocomplete="off" placeholder="ഉദാ: Rahul">
-          <datalist id="saved-names-list"></datalist>
-        </div>
-        <div class="form-group">
-          <label>തുക (Amount)</label>
-          <input type="number" id="add-amount" inputmode="numeric" class="form-control" placeholder="0.00">
-        </div>
-        <div class="form-group">
-          <label>തിരികെ നൽകുന്ന/ലഭിക്കുന്ന തീയതി (Due Date)</label>
-          <input type="date" id="add-date" class="form-control">
-        </div>
-        <div class="form-group">
-          <label>കാരണം / റിമാർക്സ് (Reason / Remarks)</label>
-          <input type="text" id="add-remarks" class="form-control" placeholder="എന്ത് ആവശ്യത്തിനാണ് വാങ്ങിയത് / കൊടുത്തത്?">
-        </div>
-        <button class="btn-submit" onclick="submitNewRecord()">Save Record</button>
+        <div class="section-title">Purchase List</div>
+        <input type="text" id="pur-item" class="form-control" placeholder="Item name">
+        <input type="text" id="pur-qty" class="form-control" placeholder="Qty / Note (optional)">
+        <button class="btn-primary" onclick="addPurchaseItem()">Add Item</button>
       </div>
-    </div>
-
-    <!-- 3. HISTORY SECTION -->
-    <div id="history-section" class="section">
       <div class="card">
-        <div class="section-title">Transaction History</div>
-
-        <div class="filter-bar">
-          <button class="filter-btn active" onclick="setFilter('ALL', this)">എല്ലാം (All)</button>
-          <button class="filter-btn" onclick="setFilter('ToPay', this)">കൊടുത്തത്/കൊടുക്കാനുള്ളത്</button>
-          <button class="filter-btn" onclick="setFilter('ToReceive', this)">കിട്ടിയത്/കിട്ടാനുള്ളത്</button>
-        </div>
-
-        <div class="sort-bar">
-          <select id="sort-by" class="sort-select" onchange="renderHistory()">
-            <option value="date-desc">Date: Newest First</option>
-            <option value="date-asc">Date: Oldest First</option>
-            <option value="amount-desc">Amount: High to Low</option>
-            <option value="amount-asc">Amount: Low to High</option>
-          </select>
-        </div>
-
-        <div id="history-list"></div>
+        <div class="section-title">To Buy</div>
+        <div id="purchase-list-box"></div>
       </div>
     </div>
 
-    <!-- PERSON DETAIL POPUP MODAL -->
-    <div id="detail-modal" onclick="closeDetailModal(event)">
-      <div class="modal-card" onclick="event.stopPropagation()">
-        <div class="modal-header">
-          <div class="modal-title" id="modal-person-name">Name</div>
-          <button class="modal-close" onclick="closeDetailModal()">✕</button>
-        </div>
-        <div id="modal-body-content"></div>
+    <div id="tab-conn" class="section">
+      <div class="card">
+        <div class="section-title">Request Graph Access (One-Way)</div>
+        <input type="text" id="target-userid" class="form-control" placeholder="Enter User ID (e.g. amalu_29)">
+        <button class="btn-primary" onclick="sendReq()">Send Request</button>
+      </div>
+      <div class="card">
+        <div class="section-title">Incoming Requests</div>
+        <div id="incoming-box"></div>
+      </div>
+      <div class="card">
+        <div class="section-title">Outgoing & Accepted</div>
+        <div id="outgoing-box"></div>
       </div>
     </div>
 
-    <!-- CONGRATULATION & DREAM MOTIVATION POPUP -->
-    <div id="celebration-modal" onclick="closeCelebrationModal(event)">
-      <div class="celeb-card" onclick="event.stopPropagation()">
-        <div class="celeb-badge">🎉</div>
-        <div class="celeb-title" id="celeb-heading">അഭിനന്ദനങ്ങൾ!</div>
-        <div class="celeb-sub" id="celeb-message">കൊടുക്കാനുള്ള തുക പൂർണ്ണമായി ക്ലിയർ ചെയ്തു!</div>
-        <div class="dream-quote-box">
-          <div class="dream-quote-label">✨ Dream Motivation</div>
-          <div class="dream-quote-text" id="celeb-motivation"></div>
-        </div>
-        <button class="btn-celeb" onclick="closeCelebrationModal()">മുന്നോട്ട്! 🚀</button>
-      </div>
-    </div>
-
-    <!-- BOTTOM NAVIGATION -->
     <div class="bottom-nav">
-      <button class="nav-item active" onclick="switchTab('home', this)">
-        <span class="nav-icon">🏠</span>
-        <span>Home</span>
-      </button>
-      <button class="nav-item" onclick="switchTab('add', this)">
-        <span class="nav-icon">➕</span>
-        <span>Add New</span>
-      </button>
-      <button class="nav-item" onclick="switchTab('history', this)">
-        <span class="nav-icon">📜</span>
-        <span>History</span>
-      </button>
+      <button class="nav-item active" onclick="switchTab('home', this)"><span>🏠</span><span>Home</span></button>
+      <button class="nav-item" onclick="switchTab('add', this)"><span>➕</span><span>Add</span></button>
+      <button class="nav-item" onclick="switchTab('purchase', this)"><span>🛒</span><span>Purchase</span></button>
+      <button class="nav-item" onclick="switchTab('conn', this)"><span>🤝</span><span>Requests</span></button>
     </div>
   </div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrfWBZrCIU9ggPUtuXYssS0mmMug2PhnAkbs-YT9Z_uiYmjCHmYGlVPRSD3ujyamNl/exec";
+    let pinBuffer = "";
+    let session = null;
+    let state = null;
 
-    const DREAM_QUOTES = [
-      "ഓരോ ബാധ്യതയും തീർക്കുമ്പോൾ നിങ്ങളുടെ സ്വപ്നങ്ങളിലേക്കുള്ള വഴി കൂടുതൽ തെളിയുകയാണ്. ക്ഷമയും സ്ഥിരതയും കൈവിടാതെ മുന്നേറുക — വലിയ ലക്ഷ്യങ്ങൾ നിങ്ങളെ കാത്തിരിപ്പുണ്ട്!",
-      "ചെറിയ ചുവടുകളിലൂടെയാണ് വലിയ സ്വപ്നങ്ങൾ യാഥാർത്ഥ്യമാകുന്നത്. ഇന്ന് ഒരു കടമ്പ കൂടി കടന്നു; നാളെ നിങ്ങളുടെ സ്വപ്നജീവിതം നിങ്ങളുടെ കൈപ്പിടിയിലുണ്ടാകും!",
-      "ഭാരങ്ങൾ കുറയുമ്പോൾ മനസ്സിന് കരുത്ത് കൂടും. നിങ്ങളുടെ കഠിനാധ്വാനവും വിശ്വാസവും ഒരിക്കലും വെറുതെയാകില്ല — സ്വപ്നങ്ങളിലേക്ക് ധൈര്യത്തോടെ നടക്കുക!",
-      "ഇന്ന് തീർത്ത ഓരോ തുകയും നാളത്തെ വലിയ നേട്ടങ്ങൾക്കുള്ള അടിത്തറയാണ്. നിങ്ങളുടെ സ്വപ്നങ്ങൾ ഓരോന്നായി പൂവണിയുന്ന കാലം വിദൂരമല്ല!"
-    ];
+    function renderDots() {
+      for (let i = 0; i < 3; i++) document.getElementById("d" + i).classList.toggle("filled", i < pinBuffer.length);
+    }
+    function pressKey(d) { if (pinBuffer.length < 3) { pinBuffer += d; renderDots(); } }
+    function delPin() { pinBuffer = pinBuffer.slice(0, -1); renderDots(); }
+    function clearPin() { pinBuffer = ""; renderDots(); }
 
-    let appState = null;
-    let currentFilter = 'ALL';
-    let deferredPrompt = null;
-    let activeModalContext = null;
-    let enteredPin = "";
+    function openSignup() { document.getElementById("signup-modal").style.display = "flex"; }
+    function closeSignup() { document.getElementById("signup-modal").style.display = "none"; }
 
-    function updatePinDots() {
-      for (let i = 0; i < 3; i++) {
-        const dot = document.getElementById("dot-" + i);
-        if (dot) {
-          if (i < enteredPin.length) dot.classList.add("filled");
-          else dot.classList.remove("filled");
-        }
-      }
+    function showLoader(v) { document.getElementById("loader").style.display = v ? "flex" : "none"; }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.style.display = "block";
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.style.display = "none", 2200);
     }
 
-    function pressDigit(digit) {
-      if (enteredPin.length >= 3) return;
-      enteredPin += digit;
-      document.getElementById("login-error").style.display = "none";
-      updatePinDots();
-    }
-
-    function backspacePin() {
-      if (!enteredPin.length) return;
-      enteredPin = enteredPin.slice(0, -1);
-      document.getElementById("login-error").style.display = "none";
-      updatePinDots();
-    }
-
-    function clearPin() {
-      enteredPin = "";
-      document.getElementById("login-error").style.display = "none";
-      updatePinDots();
-    }
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(err => console.log("SW error:", err));
-      });
-    }
-
-    window.addEventListener("beforeinstallprompt", e => {
-      e.preventDefault();
-      deferredPrompt = e;
-      document.getElementById("install-banner-btn").style.display = "block";
-      document.getElementById("install-header-btn").style.display = "inline-block";
-    });
-
-    window.addEventListener("appinstalled", () => {
-      deferredPrompt = null;
-      document.getElementById("install-banner-btn").style.display = "none";
-      document.getElementById("install-header-btn").style.display = "none";
-    });
-
-    function installPwaApp() {
-      if (!deferredPrompt) {
-        alert("Android Chrome-ൽ മുകളിലെ ⋮ (Three Dots) മെനുവിൽ 'Install app' അല്ലെങ്കിൽ 'Add to Home screen' ക്ലിക്ക് ചെയ്യുക.");
-        return;
-      }
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then(() => {
-        deferredPrompt = null;
-      });
-    }
-
-    function showLoader(show) {
-      document.getElementById('loader').style.display = show ? 'flex' : 'none';
-    }
-
-    function callApi(payload, onSuccess) {
-      showLoader(true);
+    function api(payload, onDone, silent = false) {
+      if (!silent) showLoader(true);
       fetch(SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       })
-      .then(res => res.json())
-      .then(data => {
-        showLoader(false);
-        onSuccess(data);
-      })
-      .catch(err => {
-        showLoader(false);
-        console.error(err);
-        alert("Connection error! Please check Web App URL and deployment permissions.");
-      });
-    }
-
-    function showToPayClearedCelebration(personName) {
-      const quote = DREAM_QUOTES[Math.floor(Math.random() * DREAM_QUOTES.length)];
-      const cleanName = personName ? escapeHtml(personName) : "";
-      document.getElementById('celeb-heading').innerText = "🎉 അഭിനന്ദനങ്ങൾ!";
-      document.getElementById('celeb-message').innerHTML = cleanName
-        ? `<strong>${cleanName}</strong>-ന് കൊടുക്കാനുള്ള തുക പൂർണ്ണമായി ക്ലിയർ ചെയ്തു!`
-        : "കൊടുക്കാനുള്ള തുക പൂർണ്ണമായി ക്ലിയർ ചെയ്തു!";
-      document.getElementById('celeb-motivation').innerText = quote;
-      document.getElementById('celebration-modal').style.display = 'flex';
-    }
-
-    function closeCelebrationModal(event) {
-      if (!event || event.target.id === 'celebration-modal' || event.target.classList.contains('btn-celeb')) {
-        document.getElementById('celebration-modal').style.display = 'none';
-      }
+      .then(r => r.json())
+      .then(res => { if (!silent) showLoader(false); onDone(res); })
+      .catch(() => { if (!silent) showLoader(false); showToast("Network error"); });
     }
 
     function login() {
-      const pin = enteredPin;
-      if (!pin) return;
-      document.getElementById('login-error').style.display = 'none';
-
-      callApi({ action: "login", pin: pin }, function(res) {
-        if (res.success) {
-          appState = res;
-          enteredPin = "";
-          updatePinDots();
-          document.getElementById('login-screen').style.display = 'none';
-          document.getElementById('app-container').style.display = 'block';
-          document.getElementById('user-greeting').innerText = "Hello, " + res.currentUser + "!";
-          renderApp();
-        } else {
-          enteredPin = "";
-          updatePinDots();
-          document.getElementById('login-error').style.display = 'block';
-        }
+      const err = document.getElementById("login-error");
+      err.style.display = "none";
+      if (pinBuffer.length !== 3) { err.textContent = "3-digit PIN enter cheyyuka."; err.style.display = "block"; return; }
+      const userId = document.getElementById("login-userid").value.trim().toLowerCase();
+      const pin = pinBuffer;
+      api({ action: "login", userId, pin }, res => {
+        if (!res.success) { err.textContent = res.message || "Invalid login"; err.style.display = "block"; clearPin(); return; }
+        session = { userId: res.currentUserId, pin };
+        state = res;
+        clearPin();
+        document.getElementById("login-screen").style.display = "none";
+        document.getElementById("app").style.display = "block";
+        renderAll();
       });
+    }
+
+    function submitRegister() {
+      const name = document.getElementById("reg-name").value.trim();
+      const customId = document.getElementById("reg-id").value.trim().toLowerCase();
+      const pin = document.getElementById("reg-pin").value.trim();
+      if (!name || !/^\d{3}$/.test(pin)) return alert("Name and 3-digit PIN required.");
+      api({ action: "register", name, customId, pin }, res => {
+        if (!res.success) return alert(res.message || "Signup failed");
+        session = { userId: res.currentUserId, pin };
+        state = res;
+        closeSignup();
+        alert(`Account created! Your User ID: ${res.currentUserId}`);
+        document.getElementById("login-screen").style.display = "none";
+        document.getElementById("app").style.display = "block";
+        renderAll();
+      });
+    }
+
+    function copyUserId() {
+      if (!state?.currentUserId) return;
+      navigator.clipboard?.writeText(state.currentUserId);
+      showToast("User ID copied: " + state.currentUserId);
     }
 
     function logout() {
-      appState = null;
-      activeModalContext = null;
-      enteredPin = "";
-      updatePinDots();
-      document.getElementById('login-error').style.display = 'none';
-      document.getElementById('app-container').style.display = 'none';
-      document.getElementById('login-screen').style.display = 'flex';
+      session = null; state = null; clearPin();
+      document.getElementById("app").style.display = "none";
+      document.getElementById("login-screen").style.display = "flex";
     }
 
-    function switchTab(tab, btn) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      document.getElementById(tab + '-section').classList.add('active');
-      btn.classList.add('active');
+    function switchTab(name, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      btn.classList.add("active");
     }
 
-    function renderApp() {
-      populateNameSuggestions();
-      renderHomeLists();
+    function getCreditEmojiMood(rec, pay) {
+      if (rec === 0 && pay === 0) return { emoji: "💎", label: "CLEAR" };
+      const net = rec - pay;
+      if (net > 0 && rec >= pay * 1.5) return { emoji: "🚀", label: "HIGH CREDIT" };
+      if (net >= 0) return { emoji: "📈", label: "POSITIVE" };
+      if (pay > rec * 1.5) return { emoji: "⚠️", label: "HIGH PAY" };
+      return { emoji: "😅", label: "BALANCE DUE" };
+    }
+
+    function renderAll() {
+      document.getElementById("user-name-label").textContent = "Hello, " + state.currentUser;
+      document.getElementById("user-id-pill").textContent = "ID: " + state.currentUserId + " (Tap to copy)";
       renderGraphs();
-      renderHistory();
-      refreshActiveModalIfOpen();
-    }
-
-    function refreshActiveModalIfOpen() {
-      const modal = document.getElementById('detail-modal');
-      if (!modal || modal.style.display !== 'flex' || !activeModalContext) return;
-
-      if (activeModalContext.mode === 'grouped') {
-        const targetName = activeModalContext.name.trim().toLowerCase();
-        const stillExists = appState.records.some(
-          r => String(r.name || "").trim().toLowerCase() === targetName && r.type === activeModalContext.type
-        );
-        if (stillExists) {
-          openPersonAllEntriesModal(encodeURIComponent(activeModalContext.name), activeModalContext.type);
-        } else {
-          modal.style.display = 'none';
-          activeModalContext = null;
-        }
-      } else if (activeModalContext.mode === 'single') {
-        const exists = appState.records.some(item => String(item.id) === String(activeModalContext.id));
-        if (exists) {
-          openSingleRecordModal(activeModalContext.id);
-        } else {
-          modal.style.display = 'none';
-          activeModalContext = null;
-        }
-      }
-    }
-
-    function populateNameSuggestions() {
-      const datalist = document.getElementById('saved-names-list');
-      if (!datalist || !appState || !appState.records) return;
-
-      const uniqueNames = [];
-      const seen = new Set();
-      appState.records.forEach(r => {
-        const clean = String(r.name || "").trim();
-        if (clean && !seen.has(clean.toLowerCase())) {
-          seen.add(clean.toLowerCase());
-          uniqueNames.push(clean);
-        }
-      });
-
-      datalist.innerHTML = uniqueNames.map(name => `<option value="${escapeHtml(name)}"></option>`).join('');
-    }
-
-    function groupPendingByName(records, type) {
-      const groupedMap = new Map();
-      records
-        .filter(r => r.status === 'Pending' && r.type === type)
-        .forEach(r => {
-          const rawName = String(r.name || "").trim();
-          const key = rawName.toLowerCase();
-          if (!groupedMap.has(key)) {
-            groupedMap.set(key, {
-              displayName: rawName,
-              type: type,
-              totalAmount: 0,
-              entries: [],
-              latestDueDate: r.dueDate || ""
-            });
-          }
-          const item = groupedMap.get(key);
-          item.totalAmount += Number(r.amount) || 0;
-          item.entries.push(r);
-          if (r.dueDate && (!item.latestDueDate || new Date(r.dueDate) > new Date(item.latestDueDate))) {
-            item.latestDueDate = r.dueDate;
-          }
-        });
-      return Array.from(groupedMap.values());
-    }
-
-    function renderHomeLists() {
-      const toPayList = document.getElementById('home-topay-list');
-      const toReceiveList = document.getElementById('home-toreceive-list');
-      toPayList.innerHTML = '';
-      toReceiveList.innerHTML = '';
-
-      const groupedPays = groupPendingByName(appState.records, 'ToPay');
-      const groupedReceives = groupPendingByName(appState.records, 'ToReceive');
-
-      toPayList.innerHTML = groupedPays.length
-        ? groupedPays.map(g => createGroupedHomeHTML(g)).join('')
-        : '<p style="font-size:13px;color:#94a3b8;">No pending payments.</p>';
-
-      toReceiveList.innerHTML = groupedReceives.length
-        ? groupedReceives.map(g => createGroupedHomeHTML(g)).join('')
-        : '<p style="font-size:13px;color:#94a3b8;">No pending receipts.</p>';
-    }
-
-    function createGroupedHomeHTML(group) {
-      const isPay = group.type === 'ToPay';
-      const entryCount = group.entries.length;
-      const encodedName = encodeURIComponent(group.displayName);
-
-      return `
-        <div class="list-item">
-          <div class="item-left" onclick="openPersonAllEntriesModal('${encodedName}', '${group.type}')">
-            <div class="avatar ${isPay ? 'pay' : 'receive'}">${group.displayName.charAt(0).toUpperCase()}</div>
-            <div>
-              <div class="item-name">
-                ${escapeHtml(group.displayName)}
-                ${entryCount > 1 ? `<span class="count-pill">${entryCount} items</span>` : ''}
-              </div>
-              <div class="item-date">Due: ${group.latestDueDate || '-'} • Tap for details</div>
-            </div>
-          </div>
-          <div class="item-amount ${isPay ? 'text-red' : 'text-green'}" onclick="openPersonAllEntriesModal('${encodedName}', '${group.type}')" style="cursor:pointer;">
-            ₹${group.totalAmount.toLocaleString()}
-          </div>
-        </div>
-      `;
-    }
-
-    function openPersonAllEntriesModal(encodedName, type) {
-      const decodedName = decodeURIComponent(encodedName).trim();
-      const targetName = decodedName.toLowerCase();
-      const matching = appState.records.filter(
-        r => String(r.name || "").trim().toLowerCase() === targetName && r.type === type
-      );
-      if (!matching.length) return;
-
-      activeModalContext = { mode: 'grouped', name: decodedName, type: type };
-
-      const isPay = type === 'ToPay';
-      const totalPending = matching
-        .filter(r => r.status === 'Pending')
-        .reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
-
-      document.getElementById('modal-person-name').innerText = matching[0].name;
-
-      const entriesHtml = matching.map((r, idx) => {
-        const isPending = r.status === 'Pending';
-        return `
-          <div class="entry-card">
-            <div class="entry-top">
-              <span>Entry #${idx + 1} • ₹${Number(r.amount).toLocaleString()}</span>
-              <span class="badge ${isPending ? 'pending' : 'completed'}">${r.status}</span>
-            </div>
-            <div class="detail-row">
-              <div class="detail-label">തീയതി (Due Date)</div>
-              <div class="detail-value">${r.dueDate || '-'}</div>
-            </div>
-            <div class="detail-row">
-              <div class="detail-label">കാരണം / റിമാർക്സ് (Remarks)</div>
-              <div class="remarks-box">${r.remarks ? escapeHtml(r.remarks) : 'റിമാർക്സ് ഒന്നും ചേർത്തിട്ടില്ല.'}</div>
-            </div>
-            ${r.partialLog ? `
-              <div class="detail-row" style="margin-bottom:0;">
-                <div class="detail-label">പാർഷ്യൽ പേയ്‌മെന്റ് വിവരങ്ങൾ</div>
-                <div class="remarks-box">${escapeHtml(r.partialLog)}</div>
-              </div>
-            ` : ''}
-            ${isPending ? `
-              <div class="modal-action-btns">
-                <button class="partial-btn" onclick="partialRecord('${r.id}', ${r.amount})">Partial</button>
-                <button class="done-btn" onclick="completeRecord('${r.id}')">Mark Paid</button>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('modal-body-content').innerHTML = `
-        <div class="detail-row">
-          <div class="detail-label">ഇടപാട് (Type)</div>
-          <div class="detail-value ${isPay ? 'text-red' : 'text-green'}">
-            ${isPay ? 'കൊടുക്കാനുള്ളത് / കൊടുത്തത് (To Pay)' : 'കിട്ടാനുള്ളത് / കിട്ടിയത് (To Receive)'}
-          </div>
-        </div>
-        <div class="detail-row">
-          <div class="detail-label">ആകെ ബാക്കി തുക (Total Pending)</div>
-          <div class="detail-value ${isPay ? 'text-red' : 'text-green'}" style="font-size:17px;font-weight:700;">
-            ₹${totalPending.toLocaleString()} (${matching.length} ${matching.length === 1 ? 'record' : 'records'})
-          </div>
-        </div>
-        <div class="detail-label" style="margin-top:12px;margin-bottom:6px;">എല്ലാ ഇടപാടുകളും (All History)</div>
-        ${entriesHtml}
-      `;
-
-      document.getElementById('detail-modal').style.display = 'flex';
-    }
-
-    function openSingleRecordModal(id) {
-      const r = appState.records.find(item => String(item.id) === String(id));
-      if (!r) return;
-
-      activeModalContext = { mode: 'single', id: r.id };
-
-      const isPay = r.type === 'ToPay';
-      const isPending = r.status === 'Pending';
-      document.getElementById('modal-person-name').innerText = r.name;
-
-      document.getElementById('modal-body-content').innerHTML = `
-        <div class="detail-row">
-          <div class="detail-label">ഇടപാട് (Type)</div>
-          <div class="detail-value ${isPay ? 'text-red' : 'text-green'}">
-            ${isPay ? 'കൊടുക്കാനുള്ളത് / കൊടുത്തത് (To Pay)' : 'കിട്ടാനുള്ളത് / കിട്ടിയത് (To Receive)'}
-          </div>
-        </div>
-        <div class="detail-row">
-          <div class="detail-label">തുക (Remaining / Amount)</div>
-          <div class="detail-value">₹${Number(r.amount).toLocaleString()} <span class="badge ${isPending ? 'pending' : 'completed'}">${r.status}</span></div>
-        </div>
-        <div class="detail-row">
-          <div class="detail-label">തീയതി (Due Date)</div>
-          <div class="detail-value">${r.dueDate || '-'}</div>
-        </div>
-        <div class="detail-row">
-          <div class="detail-label">കാരണം / റിമാർക്സ് (Remarks)</div>
-          <div class="remarks-box">${r.remarks ? escapeHtml(r.remarks) : 'റിമാർക്സ് ഒന്നും ചേർത്തിട്ടില്ല.'}</div>
-        </div>
-        ${r.partialLog ? `
-          <div class="detail-row">
-            <div class="detail-label">പാർഷ്യൽ പേയ്‌മെന്റ് വിവരങ്ങൾ</div>
-            <div class="remarks-box">${escapeHtml(r.partialLog)}</div>
-          </div>
-        ` : ''}
-        ${isPending ? `
-          <div class="modal-action-btns">
-            <button class="partial-btn" onclick="partialRecord('${r.id}', ${r.amount})">Partial</button>
-            <button class="done-btn" onclick="completeRecord('${r.id}')">Mark Paid</button>
-          </div>
-        ` : ''}
-      `;
-
-      document.getElementById('detail-modal').style.display = 'flex';
-    }
-
-    function closeDetailModal(event) {
-      if (!event || event.target.id === 'detail-modal') {
-        document.getElementById('detail-modal').style.display = 'none';
-        activeModalContext = null;
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      renderRecords();
+      renderPurchases();
+      renderConnections();
     }
 
     function renderGraphs() {
-      const container = document.getElementById('graphs-container');
-      const isAmalu = appState.currentUser === 'Amalu';
-
-      const firstUser = isAmalu
-        ? { name: "Amalu's Graph (You)", data: appState.amaluTotals }
-        : { name: "Deepak's Graph (You)", data: appState.deepakTotals };
-      const secondUser = isAmalu
-        ? { name: "Deepak's Graph", data: appState.deepakTotals }
-        : { name: "Amalu's Graph", data: appState.amaluTotals };
-
-      container.innerHTML = createGraphHTML(firstUser.name, firstUser.data) + createGraphHTML(secondUser.name, secondUser.data);
-    }
-
-    function createGraphHTML(title, totals) {
-      const recVal = Number(totals.toReceive) || 0;
-      const payVal = Number(totals.toPay) || 0;
-      const total = recVal + payVal;
-      const recPct = total === 0 ? 50 : Math.round((recVal / total) * 100);
-      const payPct = total === 0 ? 50 : 100 - recPct;
-
-      return `
-        <div class="graph-box">
-          <div class="graph-header">
-            <span>${title}</span>
-            <span class="graph-ratio-tag">${recPct}% : ${payPct}%</span>
-          </div>
-          <div class="prism-frame">
-            <div class="bar-receive" style="width: ${recPct}%"></div>
-            <div class="bar-pay" style="width: ${payPct}%"></div>
-          </div>
-          <div class="graph-legend">
-            <span class="text-green">കിട്ടാനുള്ളത് (${recPct}%): ₹${recVal.toLocaleString()}</span>
-            <span class="text-red">കൊടുക്കാനുള്ളത് (${payPct}%): ₹${payVal.toLocaleString()}</span>
-          </div>
-        </div>
-      `;
-    }
-
-    function submitNewRecord() {
-      const type = document.getElementById('add-type').value;
-      const name = document.getElementById('add-name').value.trim();
-      const amount = document.getElementById('add-amount').value;
-      const dueDate = document.getElementById('add-date').value;
-      const remarks = document.getElementById('add-remarks').value.trim();
-
-      if (!name || !amount || !dueDate) {
-        alert("ദയവായി പേര്, തുക, തീയതി എന്നിവ നൽകുക.");
-        return;
-      }
-
-      callApi({
-        action: "add",
-        user: appState.currentUser,
-        type: type,
-        name: name,
-        amount: amount,
-        dueDate: dueDate,
-        remarks: remarks
-      }, function(res) {
-        appState = res;
-        document.getElementById('add-name').value = '';
-        document.getElementById('add-amount').value = '';
-        document.getElementById('add-date').value = '';
-        document.getElementById('add-remarks').value = '';
-        renderApp();
-        switchTab('home', document.querySelectorAll('.nav-item')[0]);
-      });
-    }
-
-    function setFilter(filter, btn) {
-      currentFilter = filter;
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderHistory();
-    }
-
-    function renderHistory() {
-      const listContainer = document.getElementById('history-list');
-      let list = [...appState.records];
-
-      if (currentFilter !== 'ALL') {
-        list = list.filter(r => r.type === currentFilter);
-      }
-
-      const sortVal = document.getElementById('sort-by').value;
-      list.sort((a, b) => {
-        if (sortVal === 'date-desc') return new Date(b.dueDate) - new Date(a.dueDate);
-        if (sortVal === 'date-asc') return new Date(a.dueDate) - new Date(b.dueDate);
-        if (sortVal === 'amount-desc') return b.amount - a.amount;
-        if (sortVal === 'amount-asc') return a.amount - b.amount;
-      });
-
-      if (!list.length) {
-        listContainer.innerHTML = '<p style="font-size:13px;color:#94a3b8;text-align:center;padding:20px;">No records found.</p>';
-        return;
-      }
-
-      listContainer.innerHTML = list.map(r => {
-        const isPay = r.type === 'ToPay';
-        const isPending = r.status === 'Pending';
+      const box = document.getElementById("graphs-box");
+      box.innerHTML = (state.summaryGraphs || []).map(g => {
+        const rec = Number(g.totals.toReceive) || 0;
+        const pay = Number(g.totals.toPay) || 0;
+        const tot = rec + pay;
+        const recPct = tot === 0 ? 50 : Math.round((rec / tot) * 100);
+        const payPct = tot === 0 ? 50 : 100 - recPct;
+        const mood = getCreditEmojiMood(rec, pay);
         return `
-          <div class="list-item">
-            <div class="item-left" onclick="openSingleRecordModal('${r.id}')">
-              <div class="avatar ${isPay ? 'pay' : 'receive'}">${r.name.charAt(0).toUpperCase()}</div>
-              <div>
-                <div class="item-name">${escapeHtml(r.name)} <span class="badge ${isPending ? 'pending' : 'completed'}">${r.status}</span></div>
-                <div class="item-date">${isPay ? 'To Pay' : 'To Receive'} • ${r.dueDate}</div>
-              </div>
+          <div class="graph-box">
+            <div class="graph-head">
+              <span>${g.label}</span>
+              <span class="emoji-badge"><span>${mood.emoji}</span><span class="emoji-mood-text">${mood.label}</span></span>
             </div>
-            <div style="text-align:right;">
-              <div class="item-amount ${isPay ? 'text-red' : 'text-green'}" onclick="openSingleRecordModal('${r.id}')" style="cursor:pointer;">₹${Number(r.amount).toLocaleString()}</div>
-              ${isPending ? `
-                <div class="action-btns">
-                  <button class="partial-btn" onclick="partialRecord('${r.id}', ${r.amount})">Partial</button>
-                  <button class="done-btn" onclick="completeRecord('${r.id}')">Mark Paid</button>
-                </div>
-              ` : ''}
+            <div class="prism-frame">
+              <div class="bar-rec" style="width:${recPct}%"></div>
+              <div class="bar-pay" style="width:${payPct}%"></div>
             </div>
-          </div>
-        `;
-      }).join('');
+            <div class="graph-legend">
+              <span class="text-green">കിട്ടാനുള്ളത് (${recPct}%): ₹${rec.toLocaleString()}</span>
+              <span class="text-red">കൊടുക്കാനുള്ളത് (${payPct}%): ₹${pay.toLocaleString()}</span>
+            </div>
+          </div>`;
+      }).join("");
     }
 
-    function partialRecord(id, currentRemaining) {
-      const targetRec = appState.records.find(item => String(item.id) === String(id));
-      const input = prompt(`ബാക്കി തുക ₹${Number(currentRemaining).toLocaleString()} ആണ്. ഇപ്പോൾ കൊടുത്ത/കിട്ടിയ തുക എത്രയാണ്?`);
-      if (input === null) return;
-      const paidAmount = Number(input);
-      if (isNaN(paidAmount) || paidAmount <= 0) {
-        alert("ശരിയായ ഒരു തുക നൽകുക.");
-        return;
-      }
-      if (paidAmount > currentRemaining) {
-        alert("ബാക്കി തുകയിൽ കൂടുതൽ തുക നൽകാൻ കഴിയില്ല.");
-        return;
-      }
+    function renderRecords() {
+      const box = document.getElementById("records-box");
+      const pending = (state.records || []).filter(r => r.status === "Pending");
+      box.innerHTML = pending.length ? pending.map(r => `
+        <div class="list-item">
+          <div>
+            <div style="font-weight:600;font-size:13.5px;">${r.name} <span style="font-size:11px;color:#64748b;">(${r.type})</span></div>
+            <div style="font-size:11px;color:#64748b;">Due: ${r.dueDate || "-"} • ${r.remarks || ""}</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="${r.type === "ToPay" ? "text-red" : "text-green"}">₹${Number(r.amount).toLocaleString()}</div>
+            <button class="btn-sm btn-accept" onclick="completeRec('${r.id}')">Paid</button>
+          </div>
+        </div>`).join("") : '<p style="font-size:12.5px;color:#94a3b8;">No pending records.</p>';
+    }
 
-      const willCompleteToPay = targetRec && targetRec.type === 'ToPay' && paidAmount === Number(currentRemaining);
-
-      callApi({
-        action: "partial",
-        user: appState.currentUser,
-        id: id,
-        paidAmount: paidAmount
-      }, function(res) {
-        appState = res;
-        renderApp();
-        if (willCompleteToPay) {
-          showToPayClearedCelebration(targetRec.name);
-        }
+    function submitRecord() {
+      const payload = {
+        action: "addRecord", userId: session.userId, pin: session.pin,
+        type: document.getElementById("rec-type").value,
+        name: document.getElementById("rec-name").value.trim(),
+        amount: document.getElementById("rec-amount").value,
+        dueDate: document.getElementById("rec-date").value,
+        remarks: document.getElementById("rec-remarks").value.trim()
+      };
+      if (!payload.name || !payload.amount) return alert("Name & amount required.");
+      api(payload, res => {
+        if (res.success) { state = res; renderAll(); switchTab("home", document.querySelectorAll(".nav-item")[0]); }
       });
     }
 
-    function completeRecord(id) {
-      const targetRec = appState.records.find(item => String(item.id) === String(id));
-      const isToPay = targetRec && targetRec.type === 'ToPay';
+    function completeRec(id) {
+      api({ action: "completeRecord", userId: session.userId, pin: session.pin, id }, res => {
+        if (res.success) { state = res; renderAll(); }
+      });
+    }
 
-      callApi({
-        action: "complete",
-        user: appState.currentUser,
-        id: id
-      }, function(res) {
-        appState = res;
-        renderApp();
-        if (isToPay) {
-          showToPayClearedCelebration(targetRec.name);
-        }
+    function renderPurchases() {
+      const box = document.getElementById("purchase-list-box");
+      const items = state.purchases || [];
+      box.innerHTML = items.length ? items.map(p => `
+        <div class="list-item">
+          <div>
+            <div style="font-weight:600;font-size:13.5px;">${p.item}</div>
+            <div style="font-size:11px;color:#64748b;">${p.qty || ""}</div>
+          </div>
+          <button class="btn-sm btn-close-item" onclick="closePurchaseInstant('${p.id}')">Close</button>
+        </div>`).join("") : '<p style="font-size:12.5px;color:#94a3b8;">Purchase list empty.</p>';
+    }
+
+    function addPurchaseItem() {
+      const item = document.getElementById("pur-item").value.trim();
+      const qty = document.getElementById("pur-qty").value.trim();
+      if (!item) return;
+      const tempId = "tmp_" + Date.now();
+      state.purchases.push({ id: tempId, item, qty, status: "OPEN" });
+      document.getElementById("pur-item").value = "";
+      document.getElementById("pur-qty").value = "";
+      renderPurchases();
+      api({ action: "addPurchase", userId: session.userId, pin: session.pin, item, qty }, res => {
+        if (res.success) { state = res; renderPurchases(); }
+      }, true);
+    }
+
+    function closePurchaseInstant(id) {
+      const prev = [...state.purchases];
+      state.purchases = state.purchases.filter(p => String(p.id) !== String(id));
+      renderPurchases();
+      api({ action: "closePurchase", userId: session.userId, pin: session.pin, id }, res => {
+        if (res.success) { state = res; showToast("Closed & synced"); }
+        else { state.purchases = prev; renderPurchases(); showToast("Rollback — sync failed"); }
+      }, true);
+    }
+
+    function renderConnections() {
+      const inc = document.getElementById("incoming-box");
+      const out = document.getElementById("outgoing-box");
+      inc.innerHTML = (state.incomingRequests || []).length ? state.incomingRequests.map(r => `
+        <div class="list-item">
+          <div><b>${r.requesterName}</b> <span style="font-size:11px;color:#64748b;">(${r.requesterId})</span></div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-sm btn-accept" onclick="respondReq('${r.requesterId}','ACCEPT')">Accept</button>
+            <button class="btn-sm btn-reject" onclick="respondReq('${r.requesterId}','REJECT')">Reject</button>
+          </div>
+        </div>`).join("") : '<p style="font-size:12px;color:#94a3b8;">No incoming requests.</p>';
+
+      out.innerHTML = (state.outgoingRequests || []).length ? state.outgoingRequests.map(r => `
+        <div class="list-item">
+          <div><b>${r.targetName}</b> <span style="font-size:11px;color:#64748b;">(${r.targetId}) • ${r.status}</span></div>
+          <button class="btn-sm btn-reject" onclick="revokeReq('${r.targetId}')">Remove</button>
+        </div>`).join("") : '<p style="font-size:12px;color:#94a3b8;">No requests sent.</p>';
+    }
+
+    function sendReq() {
+      const targetUserId = document.getElementById("target-userid").value.trim().toLowerCase();
+      if (!targetUserId) return;
+      api({ action: "sendRequest", userId: session.userId, pin: session.pin, targetUserId }, res => {
+        if (res.success) { state = res; document.getElementById("target-userid").value = ""; renderAll(); showToast("Request sent"); }
+      });
+    }
+
+    function respondReq(requesterId, decision) {
+      api({ action: "respondRequest", userId: session.userId, pin: session.pin, requesterId, decision }, res => {
+        if (res.success) { state = res; renderAll(); }
+      });
+    }
+
+    function revokeReq(targetUserId) {
+      api({ action: "revokeAccess", userId: session.userId, pin: session.pin, targetUserId }, res => {
+        if (res.success) { state = res; renderAll(); }
       });
     }
   </script>
