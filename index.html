@@ -23,9 +23,9 @@
       --muted: #64748b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
-    body { background: var(--bg); color: var(--text); max-width: 480px; margin: 0 auto; min-height: 100vh; padding-bottom: 78px; }
+    body { background: var(--bg); color: var(--text); max-width: 480px; margin: 0 auto; min-height: 100vh; padding-bottom: 80px; }
 
-    /* Login UI (image_93a0a0.png style) */
+    /* Login UI */
     #login-screen {
       min-height: 100vh; padding: 18px; display: flex; align-items: center; justify-content: center;
       background: linear-gradient(135deg, #10b981 0%, #0d9488 55%, #0f766e 100%);
@@ -35,69 +35,97 @@
     .pin-title { font-size: 24px; font-weight: 700; }
     .pin-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
     .userid-mini { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 13px; margin-bottom: 12px; outline: none; }
-    .pin-display-box { height: 66px; border: 2px solid #0d9488; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 16px; background: #f8fafc; }
+    .pin-display-box { height: 64px; border: 2px solid #0d9488; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 14px; background: #f8fafc; }
     .pin-dot { width: 14px; height: 14px; border-radius: 50%; background: #cbd5e1; transition: 0.15s; }
     .pin-dot.filled { background: #0f766e; transform: scale(1.15); }
     .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    .key-btn { height: 56px; border-radius: 16px; border: 1.5px solid #99f6e4; background: #ecfdf5; color: #0f172a; font-size: 22px; font-weight: 600; cursor: pointer; }
+    .key-btn { height: 54px; border-radius: 16px; border: 1.5px solid #99f6e4; background: #ecfdf5; color: #0f172a; font-size: 22px; font-weight: 600; cursor: pointer; }
     .key-clr { background: #ffe4e6; border-color: #fda4af; color: #be123c; font-size: 14px; font-weight: 700; }
     .key-del { background: #fef3c7; border-color: #fcd34d; color: #92400e; font-size: 18px; font-weight: 700; }
-    .btn-unlock { width: 100%; padding: 14px; border: none; border-radius: 14px; background: #10b981; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
-    .btn-secondary-outline { width: 100%; padding: 12px; border: 1.5px solid #99f6e4; border-radius: 14px; background: #fff; color: #0f766e; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-unlock { width: 100%; padding: 13px; border: none; border-radius: 14px; background: #10b981; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+    .btn-secondary-outline { width: 100%; padding: 11px; border: 1.5px solid #99f6e4; border-radius: 14px; background: #fff; color: #0f766e; font-size: 13.5px; font-weight: 600; cursor: pointer; }
     #login-error { color: #e11d48; font-size: 12.5px; text-align: center; margin-top: 8px; display: none; }
 
-    /* App Header & Cards */
+    /* Header */
     .header { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: #fff; padding: 18px; border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; }
     .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .header-brand { display: flex; align-items: center; gap: 10px; }
     .header-brand img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; border: 1.5px solid var(--gold); }
     .userid-pill { display: inline-block; margin-top: 3px; font-size: 11px; background: rgba(251,191,36,0.2); color: #fde68a; border: 1px solid rgba(251,191,36,0.5); padding: 2px 8px; border-radius: 999px; font-weight: 600; cursor: pointer; }
     .logout-btn { background: rgba(255,255,255,0.2); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; }
+
     .section { display: none; padding: 14px; }
     .section.active { display: block; }
     .card { background: var(--card); border-radius: 16px; padding: 15px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
     .section-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
 
+    /* Summary Cards */
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .sum-box { border-radius: 12px; padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; }
+    .sum-box .lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .sum-box .val { font-size: 18px; font-weight: 700; margin-top: 2px; }
+
     /* Style 4 Boxy Clinical Graph + Animated Credit Emoji */
-    .graph-box { position: relative; padding: 12px; border-radius: 4px; border: 1px solid #cbd5e1; background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(241,245,249,0.75) 100%); margin-bottom: 12px; }
+    .graph-box { padding: 12px; border-radius: 4px; border: 1px solid #cbd5e1; background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(241,245,249,0.75) 100%); margin-bottom: 12px; }
     .graph-box:last-child { margin-bottom: 0; }
     .graph-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
-    .emoji-badge {
-      display: inline-flex; align-items: center; gap: 4px; font-size: 17px; padding: 2px 8px;
-      border-radius: 999px; background: #ffffff; border: 1px solid #cbd5e1;
-      animation: emojiFloat 1.8s ease-in-out infinite;
-    }
-    .emoji-mood-text { font-size: 10.5px; font-weight: 700; color: #0f766e; }
-    @keyframes emojiFloat {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-4px) scale(1.08); }
-    }
-    .prism-frame { position: relative; height: 24px; padding: 2px; border: 1px solid #94a3b8; border-radius: 2px; background: rgba(255,255,255,0.65); display: flex; overflow: hidden; box-shadow: 0 0 0 2px rgba(13,148,136,0.08); }
+    .emoji-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 16px; padding: 2px 8px; border-radius: 999px; background: #fff; border: 1px solid #cbd5e1; animation: emojiFloat 1.8s ease-in-out infinite; }
+    .emoji-mood-text { font-size: 10px; font-weight: 700; color: #0f766e; }
+    @keyframes emojiFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.08); } }
+    .prism-frame { position: relative; height: 22px; padding: 2px; border: 1px solid #94a3b8; border-radius: 2px; background: rgba(255,255,255,0.65); display: flex; overflow: hidden; }
     .bar-rec { background: rgba(22,163,74,0.84); border: 1px solid #15803d; height: 100%; transition: width 0.4s ease; }
     .bar-pay { background: rgba(225,29,72,0.84); border: 1px solid #be123c; height: 100%; transition: width 0.4s ease; }
-    .graph-legend { display: flex; justify-content: space-between; font-size: 11.5px; margin-top: 8px; }
+    .graph-legend { display: flex; justify-content: space-between; font-size: 11px; margin-top: 7px; }
     .text-green { color: var(--success); font-weight: 600; }
     .text-red { color: var(--danger); font-weight: 600; }
 
-    /* Lists & Forms */
-    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; gap: 8px; }
+    /* Lists & Pills */
+    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid #f1f5f9; gap: 8px; }
+    .list-item.clickable { cursor: pointer; }
     .list-item:last-child { border-bottom: none; }
+    .count-pill { font-size: 10.5px; background: #e2e8f0; color: #334155; padding: 2px 7px; border-radius: 999px; margin-left: 6px; font-weight: 600; }
+    .status-pill { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .st-pending { background: #fef3c7; color: #92400e; }
+    .st-done { background: var(--success-soft); color: var(--success); }
+
+    /* Forms & Buttons */
+    .form-label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px; }
     .form-control { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; margin-bottom: 10px; }
+    .inline-add { display: flex; gap: 8px; margin-bottom: 10px; }
+    .inline-add .form-control { margin-bottom: 0; flex: 1; }
     .btn-primary { width: 100%; padding: 12px; border: none; border-radius: 12px; background: var(--primary); color: #fff; font-weight: 600; cursor: pointer; }
-    .btn-sm { padding: 5px 10px; border: none; border-radius: 8px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .btn-inline { padding: 0 16px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .btn-sm { padding: 5px 10px; border: none; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
     .btn-accept { background: var(--success-soft); color: var(--success); }
+    .btn-partial { background: #fef3c7; color: #92400e; }
     .btn-reject { background: var(--danger-soft); color: var(--danger); }
-    .btn-close-item { background: #e2e8f0; color: #0f172a; }
-    .toast { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 10px; font-size: 12px; display: none; z-index: 900; }
+    .btn-x { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #fecdd3; background: #fff1f2; color: #e11d48; font-weight: 700; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
 
-    /* Signup Modal */
-    #signup-modal { position: fixed; inset: 0; background: rgba(15,23,42,0.6); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 600; }
-    .modal-box { width: 100%; max-width: 370px; background: #fff; border-radius: 22px; padding: 20px; }
+    /* Draft chips */
+    .draft-item { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; font-size: 13px; }
 
+    /* History Filters */
+    .filter-row { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    .chip { padding: 6px 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; font-size: 11.5px; cursor: pointer; }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Modals */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.62); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 600; }
+    .modal-box { width: 100%; max-width: 400px; max-height: 85vh; overflow-y: auto; background: #fff; border-radius: 20px; padding: 18px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .rec-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 11px; margin-bottom: 10px; background: #f8fafc; }
+    .rec-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .log-text { font-size: 11px; color: #475569; margin-top: 5px; background: #e2e8f0; padding: 5px 8px; border-radius: 6px; }
+
+    /* Celebration Modal */
+    .celeb-box { text-align: center; padding: 24px 18px; }
+    .celeb-emoji { font-size: 48px; animation: emojiFloat 1.2s ease-in-out infinite; }
+
+    .toast { position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 10px; font-size: 12px; display: none; z-index: 900; }
     .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 480px; background: #fff; display: flex; justify-content: space-around; padding: 8px 0; border-top: 1px solid #e2e8f0; z-index: 100; }
-    .nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; font-size: 10.5px; color: var(--muted); cursor: pointer; }
+    .nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; font-size: 10px; color: var(--muted); cursor: pointer; }
     .nav-item.active { color: var(--primary); font-weight: 700; }
-    #loader { position: fixed; inset: 0; background: rgba(255,255,255,0.75); display: none; align-items: center; justify-content: center; font-weight: 600; color: var(--primary); z-index: 999; }
+    #loader { position: fixed; inset: 0; background: rgba(255,255,255,0.72); display: none; align-items: center; justify-content: center; font-weight: 600; color: var(--primary); z-index: 999; }
   </style>
 </head>
 <body>
@@ -131,24 +159,44 @@
         <button class="key-btn key-del" onclick="delPin()">⌫</button>
       </div>
       <button class="btn-unlock" onclick="login()">Unlock</button>
-      <button class="btn-secondary-outline" onclick="openSignup()">+ Create New Account</button>
+      <button class="btn-secondary-outline" onclick="openModal('signup-modal')">+ Create New Account</button>
       <div id="login-error"></div>
     </div>
   </div>
 
   <!-- SIGNUP MODAL -->
-  <div id="signup-modal" onclick="if(event.target.id==='signup-modal') closeSignup()">
+  <div id="signup-modal" class="modal-overlay" onclick="if(event.target.id==='signup-modal') closeModal('signup-modal')">
     <div class="modal-box">
-      <h3 style="margin-bottom:10px;">Create Account</h3>
+      <div class="modal-head"><h3>Create Account</h3><button class="btn-x" onclick="closeModal('signup-modal')">X</button></div>
       <input type="text" id="reg-name" class="form-control" placeholder="Your Name (e.g. Deepak)">
-      <input type="text" id="reg-id" class="form-control" placeholder="Custom User ID (optional, auto if blank)">
-      <input type="password" id="reg-pin" maxlength="3" inputmode="numeric" class="form-control" placeholder="3-digit PIN (e.g. 123)">
+      <input type="text" id="reg-id" class="form-control" placeholder="Custom User ID (optional)">
+      <input type="password" id="reg-pin" maxlength="3" inputmode="numeric" class="form-control" placeholder="3-digit PIN">
       <button class="btn-primary" onclick="submitRegister()">Create & Unlock</button>
-      <button class="btn-secondary-outline" style="margin-top:8px;" onclick="closeSignup()">Cancel</button>
     </div>
   </div>
 
-  <!-- MAIN APP -->
+  <!-- PERSON / RECORD POPUP MODAL -->
+  <div id="person-modal" class="modal-overlay" onclick="if(event.target.id==='person-modal') closePersonModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="pm-title">Records</h3>
+        <button class="btn-x" onclick="closePersonModal()">X</button>
+      </div>
+      <div id="pm-body"></div>
+    </div>
+  </div>
+
+  <!-- CELEBRATION MODAL -->
+  <div id="celeb-modal" class="modal-overlay" onclick="if(event.target.id==='celeb-modal') closeModal('celeb-modal')">
+    <div class="modal-box celeb-box">
+      <div class="celeb-emoji">🎉✨</div>
+      <h2 style="margin:10px 0 6px;color:#0f766e;">അഭിനന്ദനങ്ങൾ!</h2>
+      <p id="celeb-msg" style="font-size:13.5px;color:#334155;margin-bottom:14px;"></p>
+      <button class="btn-primary" onclick="closeModal('celeb-modal')">Super! Continue</button>
+    </div>
+  </div>
+
+  <!-- APP -->
   <div id="app" style="display:none;">
     <div class="header">
       <div class="header-top">
@@ -156,24 +204,35 @@
           <img src="./LOGO.png" alt="Logo" onerror="this.style.display='none'">
           <div>
             <h3 id="user-name-label">Hello!</h3>
-            <span class="userid-pill" id="user-id-pill" onclick="copyUserId()" title="Tap to copy">ID: -</span>
+            <span class="userid-pill" id="user-id-pill" onclick="copyUserId()">ID: -</span>
           </div>
         </div>
         <button class="logout-btn" onclick="logout()">Lock</button>
       </div>
     </div>
 
+    <!-- HOME: RECORDS FIRST, THEN SUMMARY & GRAPH AT BOTTOM -->
     <div id="tab-home" class="section active">
       <div class="card">
-        <div class="section-title">Overall Summary (Accepted Graphs Only)</div>
-        <div id="graphs-box"></div>
+        <div class="section-title">Pending (Tap Name for Pending List)</div>
+        <div id="grouped-records-box"></div>
       </div>
+
       <div class="card">
-        <div class="section-title">My Pending Records</div>
-        <div id="records-box"></div>
+        <div class="section-title">My Summary</div>
+        <div class="summary-grid">
+          <div class="sum-box"><div class="lbl">കിട്ടാനുള്ളത് (To Receive)</div><div class="val text-green" id="sum-rec">₹0</div></div>
+          <div class="sum-box"><div class="lbl">കൊടുക്കാനുള്ളത് (To Pay)</div><div class="val text-red" id="sum-pay">₹0</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Overall Summary Graph</div>
+        <div id="graphs-box"></div>
       </div>
     </div>
 
+    <!-- ADD RECORD -->
     <div id="tab-add" class="section">
       <div class="card">
         <div class="section-title">Add Record</div>
@@ -181,27 +240,54 @@
           <option value="ToPay">കൊടുക്കാനുള്ളത് (To Pay)</option>
           <option value="ToReceive">കിട്ടാനുള്ളത് (To Receive)</option>
         </select>
-        <input type="text" id="rec-name" class="form-control" placeholder="Person Name">
+        <input type="text" id="rec-name" class="form-control" list="name-suggestions" placeholder="Person Name">
+        <datalist id="name-suggestions"></datalist>
         <input type="number" id="rec-amount" class="form-control" placeholder="Amount">
+        <label for="rec-date" class="form-label">Return Date / Due Date (തിരിച്ചടവ് തീയതി)</label>
         <input type="date" id="rec-date" class="form-control">
         <input type="text" id="rec-remarks" class="form-control" placeholder="Remarks">
         <button class="btn-primary" onclick="submitRecord()">Save Record</button>
       </div>
     </div>
 
+    <!-- HISTORY -->
+    <div id="tab-history" class="section">
+      <div class="card">
+        <div class="section-title">History</div>
+        <div class="filter-row">
+          <button class="chip active" onclick="setHistFilter('ALL', this)">All</button>
+          <button class="chip" onclick="setHistFilter('ToReceive', this)">To Receive</button>
+          <button class="chip" onclick="setHistFilter('ToPay', this)">To Pay</button>
+        </div>
+        <div class="filter-row">
+          <select id="hist-sort" class="form-control" style="margin-bottom:0;" onchange="renderHistory()">
+            <option value="date_desc">Sort: Date (Newest)</option>
+            <option value="amt_desc">Sort: Amount (High → Low)</option>
+            <option value="amt_asc">Sort: Amount (Low → High)</option>
+          </select>
+        </div>
+        <div id="history-box"></div>
+      </div>
+    </div>
+
+    <!-- PURCHASE LIST -->
     <div id="tab-purchase" class="section">
       <div class="card">
-        <div class="section-title">Purchase List</div>
-        <input type="text" id="pur-item" class="form-control" placeholder="Item name">
-        <input type="text" id="pur-qty" class="form-control" placeholder="Qty / Note (optional)">
-        <button class="btn-primary" onclick="addPurchaseItem()">Add Item</button>
+        <div class="section-title">Add Purchase Items</div>
+        <div class="inline-add">
+          <input type="text" id="pur-item" class="form-control" placeholder="Item name" onkeydown="if(event.key==='Enter') addToDraft()">
+          <button class="btn-inline" onclick="addToDraft()">+ Add</button>
+        </div>
+        <div id="draft-list-box"></div>
+        <button class="btn-primary" id="save-draft-btn" style="display:none;margin-top:8px;" onclick="saveDraftItems()">Save All Items</button>
       </div>
       <div class="card">
-        <div class="section-title">To Buy</div>
+        <div class="section-title">To Buy List</div>
         <div id="purchase-list-box"></div>
       </div>
     </div>
 
+    <!-- CONNECTIONS -->
     <div id="tab-conn" class="section">
       <div class="card">
         <div class="section-title">Request Graph Access (One-Way)</div>
@@ -221,6 +307,7 @@
     <div class="bottom-nav">
       <button class="nav-item active" onclick="switchTab('home', this)"><span>🏠</span><span>Home</span></button>
       <button class="nav-item" onclick="switchTab('add', this)"><span>➕</span><span>Add</span></button>
+      <button class="nav-item" onclick="switchTab('history', this)"><span>📜</span><span>History</span></button>
       <button class="nav-item" onclick="switchTab('purchase', this)"><span>🛒</span><span>Purchase</span></button>
       <button class="nav-item" onclick="switchTab('conn', this)"><span>🤝</span><span>Requests</span></button>
     </div>
@@ -231,6 +318,9 @@
     let pinBuffer = "";
     let session = null;
     let state = null;
+    let histFilter = "ALL";
+    let purchaseDraft = [];
+    let activeModalContext = null;
 
     function renderDots() {
       for (let i = 0; i < 3; i++) document.getElementById("d" + i).classList.toggle("filled", i < pinBuffer.length);
@@ -239,8 +329,9 @@
     function delPin() { pinBuffer = pinBuffer.slice(0, -1); renderDots(); }
     function clearPin() { pinBuffer = ""; renderDots(); }
 
-    function openSignup() { document.getElementById("signup-modal").style.display = "flex"; }
-    function closeSignup() { document.getElementById("signup-modal").style.display = "none"; }
+    function openModal(id) { document.getElementById(id).style.display = "flex"; }
+    function closeModal(id) { document.getElementById(id).style.display = "none"; }
+    function closePersonModal() { activeModalContext = null; closeModal("person-modal"); }
 
     function showLoader(v) { document.getElementById("loader").style.display = v ? "flex" : "none"; }
     function showToast(msg) {
@@ -259,7 +350,7 @@
       })
       .then(r => r.json())
       .then(res => { if (!silent) showLoader(false); onDone(res); })
-      .catch(() => { if (!silent) showLoader(false); showToast("Network error"); });
+      .catch(() => { if (!silent) showLoader(false); showToast("Sync error"); });
     }
 
     function login() {
@@ -288,7 +379,7 @@
         if (!res.success) return alert(res.message || "Signup failed");
         session = { userId: res.currentUserId, pin };
         state = res;
-        closeSignup();
+        closeModal("signup-modal");
         alert(`Account created! Your User ID: ${res.currentUserId}`);
         document.getElementById("login-screen").style.display = "none";
         document.getElementById("app").style.display = "block";
@@ -303,7 +394,7 @@
     }
 
     function logout() {
-      session = null; state = null; clearPin();
+      session = null; state = null; purchaseDraft = []; activeModalContext = null; clearPin();
       document.getElementById("app").style.display = "none";
       document.getElementById("login-screen").style.display = "flex";
     }
@@ -326,14 +417,48 @@
 
     function renderAll() {
       document.getElementById("user-name-label").textContent = "Hello, " + state.currentUser;
-      document.getElementById("user-id-pill").textContent = "ID: " + state.currentUserId + " (Tap to copy)";
-      renderGraphs();
-      renderRecords();
+      document.getElementById("user-id-pill").textContent = "ID: " + state.currentUserId + " (Copy)";
+      renderNameSuggestions();
+      renderGroupedRecords();
+      renderSummaryAndGraphs();
+      renderHistory();
       renderPurchases();
       renderConnections();
+      if (activeModalContext) refreshPersonModal();
     }
 
-    function renderGraphs() {
+    function renderNameSuggestions() {
+      const names = [...new Set((state.records || []).map(r => r.name))];
+      document.getElementById("name-suggestions").innerHTML = names.map(n => `<option value="${n}"></option>`).join("");
+    }
+
+    function renderGroupedRecords() {
+      const box = document.getElementById("grouped-records-box");
+      const pending = (state.records || []).filter(r => r.status === "Pending");
+      const groups = {};
+      pending.forEach(r => {
+        if (!groups[r.name]) groups[r.name] = { name: r.name, count: 0, net: 0 };
+        groups[r.name].count += 1;
+        groups[r.name].net += (r.type === "ToReceive" ? r.amount : -r.amount);
+      });
+      const list = Object.values(groups);
+      box.innerHTML = list.length ? list.map(g => `
+        <div class="list-item clickable" onclick="openPersonModal('${g.name.replace(/'/g, "\\'")}')">
+          <div>
+            <span style="font-weight:600;font-size:14px;">${g.name}</span>
+            ${g.count > 1 ? `<span class="count-pill">${g.count} items</span>` : ""}
+          </div>
+          <div class="${g.net >= 0 ? "text-green" : "text-red"}">₹${Math.abs(g.net).toLocaleString()}</div>
+        </div>`).join("") : '<p style="font-size:12.5px;color:#94a3b8;">No pending records.</p>';
+    }
+
+    function renderSummaryAndGraphs() {
+      const myRecs = (state.records || []).filter(r => r.status === "Pending");
+      const myRec = myRecs.filter(r => r.type === "ToReceive").reduce((a, b) => a + b.amount, 0);
+      const myPay = myRecs.filter(r => r.type === "ToPay").reduce((a, b) => a + b.amount, 0);
+      document.getElementById("sum-rec").textContent = "₹" + myRec.toLocaleString();
+      document.getElementById("sum-pay").textContent = "₹" + myPay.toLocaleString();
+
       const box = document.getElementById("graphs-box");
       box.innerHTML = (state.summaryGraphs || []).map(g => {
         const rec = Number(g.totals.toReceive) || 0;
@@ -360,20 +485,76 @@
       }).join("");
     }
 
-    function renderRecords() {
-      const box = document.getElementById("records-box");
-      const pending = (state.records || []).filter(r => r.status === "Pending");
-      box.innerHTML = pending.length ? pending.map(r => `
-        <div class="list-item">
-          <div>
-            <div style="font-weight:600;font-size:13.5px;">${r.name} <span style="font-size:11px;color:#64748b;">(${r.type})</span></div>
-            <div style="font-size:11px;color:#64748b;">Due: ${r.dueDate || "-"} • ${r.remarks || ""}</div>
+    function openPersonModal(name) {
+      activeModalContext = { mode: "person", name };
+      refreshPersonModal();
+      openModal("person-modal");
+    }
+
+    function openSingleModal(id) {
+      activeModalContext = { mode: "single", id };
+      refreshPersonModal();
+      openModal("person-modal");
+    }
+
+    function refreshPersonModal() {
+      const body = document.getElementById("pm-body");
+      let items = [];
+      if (activeModalContext.mode === "person") {
+        document.getElementById("pm-title").textContent = activeModalContext.name + " (Pending)";
+        items = (state.records || []).filter(r => r.name === activeModalContext.name && r.status === "Pending");
+      } else {
+        const found = (state.records || []).find(r => r.id === activeModalContext.id);
+        document.getElementById("pm-title").textContent = found ? found.name : "Record";
+        items = found ? [found] : [];
+      }
+
+      body.innerHTML = items.length ? items.map(r => `
+        <div class="rec-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="status-pill ${r.status === 'Pending' ? 'st-pending' : 'st-done'}">${r.status}</span>
+            <span class="${r.type === 'ToPay' ? 'text-red' : 'text-green'}">₹${Number(r.amount).toLocaleString()} (${r.type})</span>
           </div>
-          <div style="text-align:right;">
-            <div class="${r.type === "ToPay" ? "text-red" : "text-green"}">₹${Number(r.amount).toLocaleString()}</div>
-            <button class="btn-sm btn-accept" onclick="completeRec('${r.id}')">Paid</button>
-          </div>
+          <div style="font-size:12px;color:#475569;margin-top:6px;">Due: ${r.dueDate || "-"} • ${r.remarks || "No remarks"}</div>
+          ${r.partialLog ? `<div class="log-text">${r.partialLog}</div>` : ""}
+          ${r.status === "Pending" ? `
+            <div class="rec-actions">
+              <button class="btn-sm btn-partial" onclick="doPartial('${r.id}', '${r.type}', ${r.amount})">Partial</button>
+              <button class="btn-sm btn-accept" onclick="doComplete('${r.id}', '${r.type}', '${r.name.replace(/'/g, "\\'")}')">Mark Paid</button>
+            </div>` : ""}
         </div>`).join("") : '<p style="font-size:12.5px;color:#94a3b8;">No pending records.</p>';
+    }
+
+    function doPartial(id, type, currentAmt) {
+      const val = prompt(`എത്ര രൂപ അടച്ചു? (Current: ₹${currentAmt})`);
+      const amt = Number(val);
+      if (!amt || amt <= 0) return;
+      api({ action: "partialRecord", userId: session.userId, pin: session.pin, id, paidAmount: amt }, res => {
+        if (res.success) {
+          state = res;
+          renderAll();
+          if (type === "ToPay" && amt >= currentAmt) {
+            triggerCelebration("കടം പൂർണ്ണമായി അടച്ചു! ഒരു സ്വപ്നത്തിലേക്ക് ഒരു പടി കൂടി അടുത്തു.");
+          }
+        }
+      });
+    }
+
+    function doComplete(id, type, name) {
+      api({ action: "completeRecord", userId: session.userId, pin: session.pin, id }, res => {
+        if (res.success) {
+          state = res;
+          renderAll();
+          if (type === "ToPay") {
+            triggerCelebration(`${name}-ന് കൊടുക്കാനുള്ളത് പൂർണ്ണമായി ക്ലിയർ ചെയ്തു! ഇനി വലിയ ലക്ഷ്യങ്ങളിലേക്ക് കുതിക്കാം!`);
+          }
+        }
+      });
+    }
+
+    function triggerCelebration(msg) {
+      document.getElementById("celeb-msg").textContent = msg;
+      openModal("celeb-modal");
     }
 
     function submitRecord() {
@@ -387,14 +568,82 @@
       };
       if (!payload.name || !payload.amount) return alert("Name & amount required.");
       api(payload, res => {
-        if (res.success) { state = res; renderAll(); switchTab("home", document.querySelectorAll(".nav-item")[0]); }
+        if (res.success) {
+          state = res;
+          document.getElementById("rec-name").value = "";
+          document.getElementById("rec-amount").value = "";
+          document.getElementById("rec-remarks").value = "";
+          renderAll();
+          switchTab("home", document.querySelectorAll(".nav-item")[0]);
+        }
       });
     }
 
-    function completeRec(id) {
-      api({ action: "completeRecord", userId: session.userId, pin: session.pin, id }, res => {
-        if (res.success) { state = res; renderAll(); }
-      });
+    function setHistFilter(f, btn) {
+      histFilter = f;
+      btn.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const box = document.getElementById("history-box");
+      let list = [...(state.records || [])];
+      if (histFilter !== "ALL") list = list.filter(r => r.type === histFilter);
+      const sort = document.getElementById("hist-sort").value;
+      if (sort === "amt_desc") list.sort((a, b) => b.amount - a.amount);
+      else if (sort === "amt_asc") list.sort((a, b) => a.amount - b.amount);
+      else list.sort((a, b) => (b.dueDate || "").localeCompare(a.dueDate || ""));
+
+      box.innerHTML = list.length ? list.map(r => `
+        <div class="list-item clickable" onclick="openSingleModal('${r.id}')">
+          <div>
+            <div style="font-weight:600;font-size:13.5px;">${r.name}</div>
+            <div style="font-size:11px;color:#64748b;">${r.dueDate || "-"} • ${r.status}</div>
+          </div>
+          <div class="${r.type === 'ToPay' ? 'text-red' : 'text-green'}">₹${Number(r.amount).toLocaleString()}</div>
+        </div>`).join("") : '<p style="font-size:12.5px;color:#94a3b8;">No history.</p>';
+    }
+
+    /* Purchase List: Multi-item Draft + Instant X Delete Row */
+    function addToDraft() {
+      const input = document.getElementById("pur-item");
+      const val = input.value.trim();
+      if (!val) return;
+      purchaseDraft.push(val);
+      input.value = "";
+      renderDraft();
+    }
+
+    function removeFromDraft(idx) {
+      purchaseDraft.splice(idx, 1);
+      renderDraft();
+    }
+
+    function renderDraft() {
+      const box = document.getElementById("draft-list-box");
+      const saveBtn = document.getElementById("save-draft-btn");
+      box.innerHTML = purchaseDraft.map((item, idx) => `
+        <div class="draft-item">
+          <span>${item}</span>
+          <button class="btn-x" onclick="removeFromDraft(${idx})">X</button>
+        </div>`).join("");
+      saveBtn.style.display = purchaseDraft.length ? "block" : "none";
+    }
+
+    function saveDraftItems() {
+      const itemsToSave = [...purchaseDraft];
+      purchaseDraft = [];
+      renderDraft();
+
+      const base = Date.now();
+      itemsToSave.forEach((item, i) => state.purchases.push({ id: "tmp_" + (base + i), item }));
+      renderPurchases();
+
+      api({ action: "addPurchasesBulk", userId: session.userId, pin: session.pin, items: itemsToSave }, res => {
+        if (res.success) { state = res; renderPurchases(); showToast("Items saved"); }
+        else showToast("Save failed");
+      }, true);
     }
 
     function renderPurchases() {
@@ -402,38 +651,23 @@
       const items = state.purchases || [];
       box.innerHTML = items.length ? items.map(p => `
         <div class="list-item">
-          <div>
-            <div style="font-weight:600;font-size:13.5px;">${p.item}</div>
-            <div style="font-size:11px;color:#64748b;">${p.qty || ""}</div>
-          </div>
-          <button class="btn-sm btn-close-item" onclick="closePurchaseInstant('${p.id}')">Close</button>
+          <div style="font-weight:600;font-size:13.5px;">${p.item}</div>
+          <button class="btn-x" onclick="deletePurchaseInstant('${p.id}')">X</button>
         </div>`).join("") : '<p style="font-size:12.5px;color:#94a3b8;">Purchase list empty.</p>';
     }
 
-    function addPurchaseItem() {
-      const item = document.getElementById("pur-item").value.trim();
-      const qty = document.getElementById("pur-qty").value.trim();
-      if (!item) return;
-      const tempId = "tmp_" + Date.now();
-      state.purchases.push({ id: tempId, item, qty, status: "OPEN" });
-      document.getElementById("pur-item").value = "";
-      document.getElementById("pur-qty").value = "";
-      renderPurchases();
-      api({ action: "addPurchase", userId: session.userId, pin: session.pin, item, qty }, res => {
-        if (res.success) { state = res; renderPurchases(); }
-      }, true);
-    }
-
-    function closePurchaseInstant(id) {
+    function deletePurchaseInstant(id) {
       const prev = [...state.purchases];
       state.purchases = state.purchases.filter(p => String(p.id) !== String(id));
       renderPurchases();
-      api({ action: "closePurchase", userId: session.userId, pin: session.pin, id }, res => {
-        if (res.success) { state = res; showToast("Closed & synced"); }
-        else { state.purchases = prev; renderPurchases(); showToast("Rollback — sync failed"); }
+
+      api({ action: "deletePurchase", userId: session.userId, pin: session.pin, id }, res => {
+        if (res.success) { state = res; }
+        else { state.purchases = prev; renderPurchases(); showToast("Delete failed — restored"); }
       }, true);
     }
 
+    /* Connections (One-way) */
     function renderConnections() {
       const inc = document.getElementById("incoming-box");
       const out = document.getElementById("outgoing-box");
