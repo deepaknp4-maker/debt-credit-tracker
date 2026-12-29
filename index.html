@@ -25,7 +25,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
     body { background: var(--bg); color: var(--text); max-width: 480px; margin: 0 auto; min-height: 100vh; padding-bottom: 80px; }
 
-    /* Login UI */
+    /* Login UI (Full touch card keypad — no system keyboard popup) */
     #login-screen {
       min-height: 100vh; padding: 18px; display: flex; align-items: center; justify-content: center;
       background: linear-gradient(135deg, #10b981 0%, #0d9488 55%, #0f766e 100%);
@@ -35,15 +35,22 @@
     .pin-title { font-size: 24px; font-weight: 700; }
     .pin-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
     .userid-mini { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 13px; margin-bottom: 12px; outline: none; }
-    .pin-display-box { height: 64px; border: 2px solid #0d9488; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 14px; background: #f8fafc; }
-    .pin-dot { width: 14px; height: 14px; border-radius: 50%; background: #cbd5e1; transition: 0.15s; }
-    .pin-dot.filled { background: #0f766e; transform: scale(1.15); }
+    .pin-display-box {
+      height: 68px; border: 2px solid #0d9488; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center; gap: 18px;
+      margin-bottom: 16px; background: #f8fafc; cursor: pointer;
+    }
+    .pin-digit-text {
+      font-size: 30px; font-weight: 700; letter-spacing: 14px; color: #0f766e;
+      padding-left: 14px; user-select: none; min-height: 36px; line-height: 36px;
+    }
     .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    .key-btn { height: 54px; border-radius: 16px; border: 1.5px solid #99f6e4; background: #ecfdf5; color: #0f172a; font-size: 22px; font-weight: 600; cursor: pointer; }
+    .key-btn { height: 56px; border-radius: 16px; border: 1.5px solid #99f6e4; background: #ecfdf5; color: #0f172a; font-size: 22px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .key-btn:active { transform: scale(0.96); }
     .key-clr { background: #ffe4e6; border-color: #fda4af; color: #be123c; font-size: 14px; font-weight: 700; }
     .key-del { background: #fef3c7; border-color: #fcd34d; color: #92400e; font-size: 18px; font-weight: 700; }
-    .btn-unlock { width: 100%; padding: 13px; border: none; border-radius: 14px; background: #10b981; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
-    .btn-secondary-outline { width: 100%; padding: 11px; border: 1.5px solid #99f6e4; border-radius: 14px; background: #fff; color: #0f766e; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .btn-unlock { width: 100%; padding: 14px; border: none; border-radius: 14px; background: #10b981; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+    .btn-secondary-outline { width: 100%; padding: 12px; border: 1.5px solid #99f6e4; border-radius: 14px; background: #fff; color: #0f766e; font-size: 14px; font-weight: 600; cursor: pointer; }
     #login-error { color: #e11d48; font-size: 12.5px; text-align: center; margin-top: 8px; display: none; }
 
     /* Header */
@@ -88,21 +95,45 @@
     .st-pending { background: #fef3c7; color: #92400e; }
     .st-done { background: var(--success-soft); color: var(--success); }
 
-    /* Forms & Buttons */
+    /* Forms & Custom Name Suggestions */
     .form-label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px; }
     .form-control { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; margin-bottom: 10px; }
-    .inline-add { display: flex; gap: 8px; margin-bottom: 10px; }
-    .inline-add .form-control { margin-bottom: 0; flex: 1; }
+    .suggest-wrap { position: relative; margin-bottom: 10px; }
+    .suggest-wrap .form-control { margin-bottom: 0; }
+    .suggest-box {
+      position: absolute; top: 100%; left: 0; right: 0; z-index: 50;
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 10px;
+      margin-top: 4px; max-height: 160px; overflow-y: auto;
+      box-shadow: 0 8px 20px rgba(15,23,42,0.12); display: none;
+    }
+    .suggest-item { padding: 9px 12px; font-size: 13.5px; cursor: pointer; border-bottom: 1px solid #f1f5f9; }
+    .suggest-item:last-child { border-bottom: none; }
+    .suggest-item:hover, .suggest-item:active { background: #ecfdf5; color: #0f766e; font-weight: 600; }
+
+    /* Shopping / Purchase List Design */
+    .btn-dashed-add {
+      width: 100%; padding: 11px; border-radius: 12px; border: 1.5px dashed #10b981;
+      background: #f0fdf4; color: #0f766e; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; margin-bottom: 10px;
+    }
+    .btn-save-list {
+      width: 100%; padding: 13px; border: none; border-radius: 12px;
+      background: #10b981; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .btn-buy {
+      padding: 6px 14px; border: 1.5px solid #99f6e4; border-radius: 999px;
+      background: #ecfdf5; color: #0f766e; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-buy:active { transform: scale(0.95); }
+    .draft-item { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; font-size: 13.5px; }
+    .pur-meta { font-size: 11px; color: #64748b; margin-top: 2px; }
+
     .btn-primary { width: 100%; padding: 12px; border: none; border-radius: 12px; background: var(--primary); color: #fff; font-weight: 600; cursor: pointer; }
-    .btn-inline { padding: 0 16px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .btn-sm { padding: 5px 10px; border: none; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
     .btn-accept { background: var(--success-soft); color: var(--success); }
     .btn-partial { background: #fef3c7; color: #92400e; }
     .btn-reject { background: var(--danger-soft); color: var(--danger); }
-    .btn-x { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #fecdd3; background: #fff1f2; color: #e11d48; font-weight: 700; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
-
-    /* Draft chips */
-    .draft-item { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; font-size: 13px; }
+    .btn-x { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #fecdd3; background: #fff1f2; color: #e11d48; font-weight: 700; cursor: pointer; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
 
     /* History Filters */
     .filter-row { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
@@ -132,17 +163,15 @@
   <div id="loader">Loading...</div>
   <div id="toast" class="toast"></div>
 
-  <!-- LOGIN -->
+  <!-- LOGIN (Touch-Only Card Keypad with visible digits) -->
   <div id="login-screen">
     <div class="pin-card">
       <div class="pill-badge">NPD MONY TRACKET</div>
       <div class="pin-title">Enter PIN</div>
-      <div class="pin-sub">Tap your 3-digit PIN to unlock.</div>
+      <div class="pin-sub">Tap numbers below to unlock.</div>
       <input type="text" id="login-userid" class="userid-mini" placeholder="User ID (e.g. deepak_84)">
-      <div class="pin-display-box">
-        <span class="pin-dot" id="d0"></span>
-        <span class="pin-dot" id="d1"></span>
-        <span class="pin-dot" id="d2"></span>
+      <div class="pin-display-box" onclick="document.getElementById('login-userid').blur()">
+        <span class="pin-digit-text" id="pin-text"></span>
       </div>
       <div class="keypad-grid">
         <button class="key-btn" onclick="pressKey('1')">1</button>
@@ -240,8 +269,11 @@
           <option value="ToPay">കൊടുക്കാനുള്ളത് (To Pay)</option>
           <option value="ToReceive">കിട്ടാനുള്ളത് (To Receive)</option>
         </select>
-        <input type="text" id="rec-name" class="form-control" list="name-suggestions" placeholder="Person Name">
-        <datalist id="name-suggestions"></datalist>
+        <div class="suggest-wrap">
+          <input type="text" id="rec-name" class="form-control" placeholder="Person Name" autocomplete="off"
+            onfocus="showNameSuggestions()" oninput="showNameSuggestions()">
+          <div id="name-suggest-box" class="suggest-box"></div>
+        </div>
         <input type="number" id="rec-amount" class="form-control" placeholder="Amount">
         <label for="rec-date" class="form-label">Return Date / Due Date (തിരിച്ചടവ് തീയതി)</label>
         <input type="date" id="rec-date" class="form-control">
@@ -270,19 +302,20 @@
       </div>
     </div>
 
-    <!-- PURCHASE LIST -->
+    <!-- PURCHASE LIST (Redesigned: Add Shopping Items + Pending Items to Buy) -->
     <div id="tab-purchase" class="section">
       <div class="card">
-        <div class="section-title">Add Purchase Items</div>
-        <div class="inline-add">
-          <input type="text" id="pur-item" class="form-control" placeholder="Item name" onkeydown="if(event.key==='Enter') addToDraft()">
-          <button class="btn-inline" onclick="addToDraft()">+ Add</button>
+        <div class="modal-head" style="margin-bottom:10px;">
+          <h3 style="font-size:16px;">Add Shopping Items</h3>
         </div>
+        <input type="text" id="pur-item" class="form-control" placeholder="Item name (e.g. Rice 5kg)" onkeydown="if(event.key==='Enter') addToDraft()">
         <div id="draft-list-box"></div>
-        <button class="btn-primary" id="save-draft-btn" style="display:none;margin-top:8px;" onclick="saveDraftItems()">Save All Items</button>
+        <button class="btn-dashed-add" onclick="addToDraft()">+ Add Another Item</button>
+        <button class="btn-save-list" onclick="saveDraftItems()">Save List</button>
       </div>
+
       <div class="card">
-        <div class="section-title">To Buy List</div>
+        <div class="section-title">Pending Items to Buy</div>
         <div id="purchase-list-box"></div>
       </div>
     </div>
@@ -322,12 +355,23 @@
     let purchaseDraft = [];
     let activeModalContext = null;
 
-    function renderDots() {
-      for (let i = 0; i < 3; i++) document.getElementById("d" + i).classList.toggle("filled", i < pinBuffer.length);
+    function renderPinText() {
+      document.getElementById("pin-text").textContent = pinBuffer.split("").join(" ");
     }
-    function pressKey(d) { if (pinBuffer.length < 3) { pinBuffer += d; renderDots(); } }
-    function delPin() { pinBuffer = pinBuffer.slice(0, -1); renderDots(); }
-    function clearPin() { pinBuffer = ""; renderDots(); }
+    function pressKey(d) {
+      if (pinBuffer.length < 3) {
+        pinBuffer += d;
+        renderPinText();
+      }
+    }
+    function delPin() {
+      pinBuffer = pinBuffer.slice(0, -1);
+      renderPinText();
+    }
+    function clearPin() {
+      pinBuffer = "";
+      renderPinText();
+    }
 
     function openModal(id) { document.getElementById(id).style.display = "flex"; }
     function closeModal(id) { document.getElementById(id).style.display = "none"; }
@@ -339,6 +383,10 @@
       t.textContent = msg; t.style.display = "block";
       clearTimeout(window._tt);
       window._tt = setTimeout(() => t.style.display = "none", 2200);
+    }
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
     }
 
     function api(payload, onDone, silent = false) {
@@ -418,7 +466,6 @@
     function renderAll() {
       document.getElementById("user-name-label").textContent = "Hello, " + state.currentUser;
       document.getElementById("user-id-pill").textContent = "ID: " + state.currentUserId + " (Copy)";
-      renderNameSuggestions();
       renderSummaryAndGraphs();
       renderGroupedRecords();
       renderHistory();
@@ -427,10 +474,32 @@
       if (activeModalContext) refreshPersonModal();
     }
 
-    function renderNameSuggestions() {
-      const names = [...new Set((state.records || []).map(r => r.name))];
-      document.getElementById("name-suggestions").innerHTML = names.map(n => `<option value="${n}"></option>`).join("");
+    /* Custom Name Suggestions */
+    function getSavedNames() {
+      return [...new Set((state?.records || []).map(r => (r.name || "").trim()).filter(Boolean))];
     }
+    function showNameSuggestions() {
+      const input = document.getElementById("rec-name");
+      const box = document.getElementById("name-suggest-box");
+      if (!input || !box) return;
+      const q = input.value.trim().toLowerCase();
+      const matches = getSavedNames().filter(n => !q || n.toLowerCase().includes(q));
+      if (!matches.length) { box.style.display = "none"; return; }
+      box.innerHTML = matches.map(n =>
+        `<div class="suggest-item" onmousedown="selectNameSuggestion('${n.replace(/'/g, "\\'")}')">${n}</div>`
+      ).join("");
+      box.style.display = "block";
+    }
+    function selectNameSuggestion(name) {
+      document.getElementById("rec-name").value = name;
+      document.getElementById("name-suggest-box").style.display = "none";
+    }
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".suggest-wrap")) {
+        const box = document.getElementById("name-suggest-box");
+        if (box) box.style.display = "none";
+      }
+    });
 
     function renderGroupedRecords() {
       const box = document.getElementById("grouped-records-box");
@@ -605,7 +674,7 @@
         </div>`).join("") : '<p style="font-size:12.5px;color:#94a3b8;">No history.</p>';
     }
 
-    /* Purchase List: Multi-item Draft + Instant X Delete Row */
+    /* Purchase List: Multi-item Draft + Instant Buy Delete Row */
     function addToDraft() {
       const input = document.getElementById("pur-item");
       const val = input.value.trim();
@@ -622,26 +691,31 @@
 
     function renderDraft() {
       const box = document.getElementById("draft-list-box");
-      const saveBtn = document.getElementById("save-draft-btn");
       box.innerHTML = purchaseDraft.map((item, idx) => `
         <div class="draft-item">
           <span>${item}</span>
           <button class="btn-x" onclick="removeFromDraft(${idx})">X</button>
         </div>`).join("");
-      saveBtn.style.display = purchaseDraft.length ? "block" : "none";
     }
 
     function saveDraftItems() {
+      const inputVal = document.getElementById("pur-item").value.trim();
       const itemsToSave = [...purchaseDraft];
+      if (inputVal) {
+        itemsToSave.push(inputVal);
+        document.getElementById("pur-item").value = "";
+      }
+      if (!itemsToSave.length) return;
       purchaseDraft = [];
       renderDraft();
 
       const base = Date.now();
-      itemsToSave.forEach((item, i) => state.purchases.push({ id: "tmp_" + (base + i), item }));
+      const dateStr = todayISO();
+      itemsToSave.forEach((item, i) => state.purchases.push({ id: "tmp_" + (base + i), item, added: dateStr }));
       renderPurchases();
 
       api({ action: "addPurchasesBulk", userId: session.userId, pin: session.pin, items: itemsToSave }, res => {
-        if (res.success) { state = res; renderPurchases(); showToast("Items saved"); }
+        if (res.success) { state = res; renderPurchases(); showToast("List saved"); }
         else showToast("Save failed");
       }, true);
     }
@@ -649,11 +723,17 @@
     function renderPurchases() {
       const box = document.getElementById("purchase-list-box");
       const items = state.purchases || [];
-      box.innerHTML = items.length ? items.map(p => `
-        <div class="list-item">
-          <div style="font-weight:600;font-size:13.5px;">${p.item}</div>
-          <button class="btn-x" onclick="deletePurchaseInstant('${p.id}')">X</button>
-        </div>`).join("") : '<p style="font-size:12.5px;color:#94a3b8;">Purchase list empty.</p>';
+      box.innerHTML = items.length ? items.map(p => {
+        const dt = p.added || todayISO();
+        return `
+          <div class="list-item">
+            <div>
+              <div style="font-weight:600;font-size:14px;">${p.item}</div>
+              <div class="pur-meta">Added: ${dt}</div>
+            </div>
+            <button class="btn-buy" onclick="deletePurchaseInstant('${p.id}')">Buy</button>
+          </div>`;
+      }).join("") : '<p style="font-size:12.5px;color:#94a3b8;">No pending items to buy.</p>';
     }
 
     function deletePurchaseInstant(id) {
@@ -663,7 +743,7 @@
 
       api({ action: "deletePurchase", userId: session.userId, pin: session.pin, id }, res => {
         if (res.success) { state = res; }
-        else { state.purchases = prev; renderPurchases(); showToast("Delete failed — restored"); }
+        else { state.purchases = prev; renderPurchases(); showToast("Action failed — restored"); }
       }, true);
     }
 
