@@ -34,7 +34,18 @@
     .pill-badge { display: inline-block; background: #10b981; color: #fff; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; }
     .pin-title { font-size: 24px; font-weight: 700; }
     .pin-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
-    .userid-mini { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 13px; margin-bottom: 12px; outline: none; }
+
+    .userid-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: 12px; background: #f0fdfa; border: 1.5px solid #99f6e4;
+      margin-bottom: 12px; font-size: 12.5px;
+    }
+    .userid-label { color: #0f766e; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .userid-change-link {
+      background: #ffffff; border: 1px solid #0d9488; color: #0f766e;
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 8px; cursor: pointer; flex-shrink: 0;
+    }
+
     .pin-display-box {
       height: 68px; border: 2px solid #0d9488; border-radius: 16px;
       display: flex; align-items: center; justify-content: center; gap: 18px;
@@ -163,14 +174,19 @@
   <div id="loader">Loading...</div>
   <div id="toast" class="toast"></div>
 
-  <!-- LOGIN (Touch-Only Card Keypad with visible digits) -->
+  <!-- LOGIN (Touch-Only Card Keypad with Change User ID popup) -->
   <div id="login-screen">
-    <div class="pin-card">
+    <div class="pin-card" id="pin-card">
       <div class="pill-badge">NPD MONY TRACKET</div>
       <div class="pin-title">Enter PIN</div>
       <div class="pin-sub">Tap numbers below to unlock.</div>
-      <input type="text" id="login-userid" class="userid-mini" placeholder="User ID (e.g. deepak_84)">
-      <div class="pin-display-box" onclick="document.getElementById('login-userid').blur()">
+
+      <div class="userid-bar">
+        <span class="userid-label" id="login-userid-display">User ID: Not set</span>
+        <button type="button" class="userid-change-link" onclick="openUserIdModal()">Change User ID</button>
+      </div>
+
+      <div class="pin-display-box">
         <span class="pin-digit-text" id="pin-text"></span>
       </div>
       <div class="keypad-grid">
@@ -190,6 +206,15 @@
       <button class="btn-unlock" onclick="login()">Unlock</button>
       <button class="btn-secondary-outline" onclick="openModal('signup-modal')">+ Create New Account</button>
       <div id="login-error"></div>
+    </div>
+  </div>
+
+  <!-- CHANGE USER ID POPUP MODAL -->
+  <div id="userid-modal" class="modal-overlay" onclick="if(event.target.id==='userid-modal') closeUserIdModal()">
+    <div class="modal-box">
+      <div class="modal-head"><h3>Change User ID</h3><button class="btn-x" onclick="closeUserIdModal()">X</button></div>
+      <input type="text" id="modal-userid-input" class="form-control" placeholder="Enter User ID (e.g. deepak_84)" autocomplete="off">
+      <button class="btn-primary" onclick="saveUserIdModal()">Save</button>
     </div>
   </div>
 
@@ -302,7 +327,7 @@
       </div>
     </div>
 
-    <!-- PURCHASE LIST (Redesigned: Add Shopping Items + Pending Items to Buy) -->
+    <!-- PURCHASE LIST -->
     <div id="tab-purchase" class="section">
       <div class="card">
         <div class="modal-head" style="margin-bottom:10px;">
@@ -348,12 +373,58 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrfWBZrCIU9ggPUtuXYssS0mmMug2PhnAkbs-YT9Z_uiYmjCHmYGlVPRSD3ujyamNl/exec";
+    const STORAGE_USER_ID_KEY = "npd_last_userid";
     let pinBuffer = "";
+    let selectedUserId = "";
     let session = null;
     let state = null;
     let histFilter = "ALL";
     let purchaseDraft = [];
     let activeModalContext = null;
+
+    function loadSavedUserId() {
+      try {
+        selectedUserId = (localStorage.getItem(STORAGE_USER_ID_KEY) || "").trim().toLowerCase();
+      } catch (e) {
+        selectedUserId = "";
+      }
+      renderLoginUserId();
+    }
+
+    function saveLastUserId(uid) {
+      selectedUserId = (uid || "").trim().toLowerCase();
+      try {
+        if (selectedUserId) localStorage.setItem(STORAGE_USER_ID_KEY, selectedUserId);
+      } catch (e) {}
+      renderLoginUserId();
+    }
+
+    function renderLoginUserId() {
+      const el = document.getElementById("login-userid-display");
+      if (el) el.textContent = selectedUserId ? ("User ID: " + selectedUserId) : "User ID: Not set";
+    }
+
+    function openUserIdModal() {
+      const card = document.getElementById("pin-card");
+      if (card) card.style.display = "none";
+      const input = document.getElementById("modal-userid-input");
+      input.value = selectedUserId;
+      openModal("userid-modal");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeUserIdModal() {
+      closeModal("userid-modal");
+      const card = document.getElementById("pin-card");
+      if (card) card.style.display = "block";
+    }
+
+    function saveUserIdModal() {
+      const val = document.getElementById("modal-userid-input").value.trim().toLowerCase();
+      saveLastUserId(val);
+      closeUserIdModal();
+      showToast(val ? ("User ID saved: " + val) : "User ID cleared");
+    }
 
     function renderPinText() {
       document.getElementById("pin-text").textContent = pinBuffer.split("").join(" ");
@@ -405,10 +476,11 @@
       const err = document.getElementById("login-error");
       err.style.display = "none";
       if (pinBuffer.length !== 3) { err.textContent = "3-digit PIN enter cheyyuka."; err.style.display = "block"; return; }
-      const userId = document.getElementById("login-userid").value.trim().toLowerCase();
+      const userId = selectedUserId;
       const pin = pinBuffer;
       api({ action: "login", userId, pin }, res => {
         if (!res.success) { err.textContent = res.message || "Invalid login"; err.style.display = "block"; clearPin(); return; }
+        saveLastUserId(res.currentUserId);
         session = { userId: res.currentUserId, pin };
         state = res;
         clearPin();
@@ -425,6 +497,7 @@
       if (!name || !/^\d{3}$/.test(pin)) return alert("Name and 3-digit PIN required.");
       api({ action: "register", name, customId, pin }, res => {
         if (!res.success) return alert(res.message || "Signup failed");
+        saveLastUserId(res.currentUserId);
         session = { userId: res.currentUserId, pin };
         state = res;
         closeModal("signup-modal");
@@ -443,6 +516,7 @@
 
     function logout() {
       session = null; state = null; purchaseDraft = []; activeModalContext = null; clearPin();
+      renderLoginUserId();
       document.getElementById("app").style.display = "none";
       document.getElementById("login-screen").style.display = "flex";
     }
@@ -786,6 +860,8 @@
         if (res.success) { state = res; renderAll(); }
       });
     }
+
+    loadSavedUserId();
   </script>
 </body>
 </html>
